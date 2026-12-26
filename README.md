@@ -188,8 +188,8 @@ o `srcset` e o `sizes` nos dois lugares, que precisam ser iguais.
 **Serviços.** Cada serviço tem duas peças ligadas pelo mesmo nome (ex.:
 `visto-americano`): a linha da lista (`<a class="servico"
 href="#visto-americano" data-servico="visto-americano">`) e a ficha
-(`<article class="ficha" id="visto-americano">`), com país, modalidade,
-atendimento, pagamento, "O que está incluso", o preço (com `hidden` até ter o
+(`<article class="ficha" id="visto-americano">`), com uma
+frase, um aviso quando o visto pode não ser necessário, "O que está incluso", o preço (com `hidden` até ter o
 valor) e o botão de WhatsApp. Para incluir um serviço, copie uma linha e a
 ficha dela e troque o nome, a foto (`produto-7.webp` em diante já existem como
 reserva) e os textos; crie também a opção no formulário de contato.

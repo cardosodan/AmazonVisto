@@ -85,7 +85,7 @@ em maiúsculas e sem letra decorativa.
 - **Capa**: a foto do avião com o texto sobre azul; embaixo, a faixa `.fatos`.
 - **Serviços**: lista (`.servico`) e ficha (`.ficha`). No celular a lista é uma
   grade de 3 por 2 que fica grudada no topo durante a seção.
-- **Como funciona**: quatro linhas, com "Sua parte" e "Nossa parte".
+- **Como funciona**: quatro linhas, com uma frase em cada.
 - **Céu**: o vídeo das nuvens, de ponta a ponta, com a frase da empresa.
 - **Onde atendemos**: dados do escritório, Manaus vista do alto, mapa do Google.
 - **O consulado é longe**: o mapa do Brasil com as cinco cidades de entrevista.
@@ -100,6 +100,8 @@ ligado, nada se mexe e o vídeo fica parado. Sem JavaScript, tudo aparece.
 
 ## Do's and Don'ts
 
+- Faça: pouco texto (pedido do usuário, dezembro de 2026). Uma ideia por seção,
+  frases curtas, e cada informação num lugar só. O resto vai na conversa.
 - Faça: escrever como empresa ("nós", "nossa equipe"), em frases curtas.
 - Faça: mostrar fotos reais, inteiras e retas.
 - Não faça: balões, carimbos, papéis tortos, recortes redondos, letra arredondada.

@@ -48,7 +48,7 @@
        Mesmo srcset e sizes do <picture> da capa (senão baixa duas vezes). -->
   <link rel="preload" as="image" type="image/avif" imagesrcset="images/banner-640.avif 640w, images/banner-960.avif 960w, images/banner-1280.avif 1280w, images/banner-1600.avif 1600w, images/banner-1920.avif 1920w" imagesizes="(min-width: 900px) 90vw, 150vw" fetchpriority="high" />
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=4773b4dc97" />
+  <link rel="stylesheet" href="css/style.css?v=e3612fcf1f" />
 
   <!-- Dados para o Google (busca local e mapa), os mesmos da página.
        TROCAR: o horário, quando a empresa confirmar (o mesmo do "Onde
@@ -217,8 +217,7 @@
       <div class="capa__texto">
         <h1>Assessoria completa para o seu visto, do formulário à entrevista</h1>
         <p class="capa__apoio">
-          Visto americano, canadense e de outros países, passaporte e
-          intercâmbio. Em Manaus e online para todo o Brasil.
+          Vistos, passaporte e intercâmbio. Em Manaus e online para todo o Brasil.
         </p>
         <div class="capa__acoes">
           <a class="botao botao--acao" href="https://wa.me/5592981265897?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20visto." target="_blank" rel="noopener">Falar no WhatsApp</a>
@@ -242,22 +241,9 @@
       <div class="sobre__textos">
         <h2 id="titulo-sobre" class="entrada">Uma empresa de Manaus, com sala no Centro</h2>
         <p class="sobre__apoio entrada">
-          A Amazon Visto cuida de visto, passaporte e intercâmbio para quem quer
-          viajar, estudar ou trabalhar fora. O atendimento é na Rua Costa
-          Azevedo ou online, de onde você estiver.
+          Você fala com a mesma equipe do primeiro contato ao passaporte de volta, na nossa sala ou online.
         </p>
         <dl class="linhas entrada">
-          <div>
-            <dt>Com quem você fala</dt>
-            <dd>
-              Com a nossa equipe, no mesmo WhatsApp, do primeiro contato ao
-              passaporte de volta. Em português ou español.
-              <!-- TROCAR: nome, função e foto de quem atende (tire o "hidden") -->
-              <ul class="sobre__equipe" hidden>
-                <li>TROCAR: nome e função</li>
-              </ul>
-            </dd>
-          </div>
           <div>
             <dt>Reconhecimento</dt>
             <dd>Empresa do Ano em 2025 e Empresa Destaque em 2026.</dd>
@@ -267,10 +253,14 @@
             <dd>Milhares de clientes atendidos e mais de 55 mil seguidores no <a href="https://instagram.com/amazonvisto" target="_blank" rel="noopener">Instagram</a>.</dd>
           </div>
         </dl>
+        <!-- TROCAR: nome, função e foto de quem atende (tire o "hidden") -->
+        <ul class="sobre__equipe" hidden>
+          <li>TROCAR: nome e função</li>
+        </ul>
       </div>
       <figure class="sobre__foto entrada">
         <img src="images/sobre-900.webp" srcset="images/sobre-480.webp 480w, images/sobre-900.webp 900w" sizes="(min-width: 1024px) 40vw, (min-width: 768px) 60vw, 100vw" alt="A sala da Amazon Visto: mesa de atendimento e janela para o Centro de Manaus e o Rio Negro" width="900" height="1100" loading="lazy" />
-        <figcaption>Nossa sala no Centro de Manaus, com vista para o Rio Negro.</figcaption>
+        <figcaption>Nossa sala, com vista para o Rio Negro.</figcaption>
       </figure>
     </section>
 
@@ -286,8 +276,7 @@
       <div class="servicos__topo">
         <h2 id="titulo-servicos" class="entrada">Vistos, passaporte e intercâmbio</h2>
         <p class="entrada">
-          Escolha o serviço e veja o que está incluso. Se o visto não for
-          necessário para a sua viagem, nós avisamos.
+          Se o visto não for necessário para a sua viagem, nós avisamos.
         </p>
       </div>
 
@@ -307,29 +296,14 @@
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-americano">Visto americano</h3>
-            <p class="ficha__desc">Novo visto ou renovação, para turismo ou negócios, preparado com você do começo ao fim.</p>
-            <dl class="ficha__dados">
-              <div><dt>País</dt><dd>Estados Unidos</dd></div>
-              <div><dt>Modalidade</dt><dd>Turismo e negócios (B1/B2)</dd></div>
-              <div><dt>Atendimento</dt><dd>Online ou presencial</dd></div>
-              <div><dt>Pagamento</dt><dd>Até 10x sem juros</dd></div>
-            </dl>
+            <p class="ficha__desc">Primeiro visto ou renovação, para turismo e negócios (B1/B2).</p>
           </div>
           <div class="ficha__resto">
-            <h4>As etapas</h4>
-            <!-- TROCAR/REVISAR: confirmar com a empresa o que ela faz em cada etapa. -->
-            <ol class="ficha__caminho">
-              <li><strong>Formulário DS-160</strong> Preenchemos com você, em português.</li>
-              <li><strong>Taxa consular</strong> Explicamos o valor e como pagar.</li>
-              <li><strong>Fotos e digitais no CASV</strong> Agendamos e dizemos o que levar.</li>
-              <li><strong>Entrevista no consulado</strong> Preparamos você para o dia.</li>
-            </ol>
             <h4>O que está incluso</h4>
             <ul class="vistos">
-              <li>Consulta inicial gratuita para entender o seu objetivo</li>
-              <li>Lista exata de documentos para o seu caso</li>
-              <li>Acompanhamento do processo junto ao consulado ou embaixada</li>
-              <li>Atualizações a cada etapa, pelo WhatsApp</li>
+              <li>Formulário DS-&#8288;160 preenchido com você</li>
+              <li>Agendamento das digitais e da entrevista</li>
+              <li>Preparo para a entrevista</li>
               <!-- TROCAR: itens específicos deste serviço (tire o "hidden" ao preencher) -->
               <li hidden>TROCAR: itens específicos deste serviço</li>
             </ul>
@@ -345,22 +319,15 @@
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-canadense">Visto canadense</h3>
-            <p class="ficha__desc">Visto de turista para o Canadá, com assessoria completa do início ao fim.</p>
-            <dl class="ficha__dados">
-              <div><dt>País</dt><dd>Canadá</dd></div>
-              <div><dt>Modalidade</dt><dd>Visto de visitante (TRV)</dd></div>
-              <div><dt>Atendimento</dt><dd>Online ou presencial</dd></div>
-              <div><dt>Pagamento</dt><dd>Até 10x sem juros</dd></div>
-            </dl>
+            <p class="ficha__desc">Visto de visitante (TRV), para turismo.</p>
           </div>
           <div class="ficha__resto">
-            <p class="ficha__aviso"><strong>Já tem visto americano válido, ou teve visto canadense nos últimos 10 anos?</strong> Indo de avião, a autorização eletrônica (eTA) pode bastar. Conferimos antes.</p>
+            <p class="ficha__aviso"><strong>Já tem visto americano válido, ou teve visto canadense nos últimos 10 anos?</strong> Indo de avião, a autorização eletrônica (eTA) pode bastar.</p>
             <h4>O que está incluso</h4>
             <ul class="vistos">
-              <li>Consulta inicial gratuita para entender o seu objetivo</li>
-              <li>Lista exata de documentos para o seu caso</li>
-              <li>Acompanhamento do processo junto ao consulado ou embaixada</li>
-              <li>Atualizações a cada etapa, pelo WhatsApp</li>
+              <li>Lista de documentos do seu caso</li>
+              <li>Acompanhamento junto ao consulado</li>
+              <li>Novidades pelo WhatsApp</li>
               <!-- TROCAR: itens específicos deste serviço (tire o "hidden" ao preencher) -->
               <li hidden>TROCAR: itens específicos deste serviço</li>
             </ul>
@@ -376,22 +343,15 @@
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-chines">Visto chinês</h3>
-            <p class="ficha__desc">Para quem vai ficar mais de 30 dias na China, a turismo ou a negócios.</p>
-            <dl class="ficha__dados">
-              <div><dt>País</dt><dd>China</dd></div>
-              <div><dt>Modalidade</dt><dd>Turismo (L) e negócios (M)</dd></div>
-              <div><dt>Atendimento</dt><dd>Online ou presencial</dd></div>
-              <div><dt>Pagamento</dt><dd>Até 10x sem juros</dd></div>
-            </dl>
+            <p class="ficha__desc">Turismo (L) e negócios (M), para ficar mais de 30 dias.</p>
           </div>
           <div class="ficha__resto">
-            <p class="ficha__aviso"><strong>Vai ficar até 30 dias?</strong> Com passaporte brasileiro, você não precisa de visto para turismo, negócios ou visita à família. A regra vale até 31 de dezembro de 2028.</p>
+            <p class="ficha__aviso"><strong>Vai ficar até 30 dias?</strong> Com passaporte brasileiro, turismo e negócios não pedem visto. A regra vale até 31/12/2028.</p>
             <h4>O que está incluso</h4>
             <ul class="vistos">
-              <li>Consulta inicial gratuita para entender o seu objetivo</li>
-              <li>Lista exata de documentos para o seu caso</li>
-              <li>Acompanhamento do processo junto ao consulado ou embaixada</li>
-              <li>Atualizações a cada etapa, pelo WhatsApp</li>
+              <li>Lista de documentos do seu caso</li>
+              <li>Acompanhamento junto ao consulado</li>
+              <li>Novidades pelo WhatsApp</li>
               <!-- TROCAR: itens específicos deste serviço (tire o "hidden" ao preencher) -->
               <li hidden>TROCAR: itens específicos deste serviço</li>
             </ul>
@@ -407,22 +367,15 @@
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-peruano">Visto peruano</h3>
-            <p class="ficha__desc">Para quem precisa de visto para entrar no Peru, com atendimento em português e español.</p>
-            <dl class="ficha__dados">
-              <div><dt>País</dt><dd>Peru</dd></div>
-              <div><dt>Modalidade</dt><dd>Visto de entrada</dd></div>
-              <div><dt>Atendimento</dt><dd>Em português ou español</dd></div>
-              <div><dt>Pagamento</dt><dd>Até 10x sem juros</dd></div>
-            </dl>
+            <p class="ficha__desc">Para quem precisa de visto de entrada.</p>
           </div>
           <div class="ficha__resto">
-            <p class="ficha__aviso"><strong>Vai a passeio?</strong> Brasileiro entra no Peru sem visto, com passaporte ou RG em bom estado. O visto é para outros casos, e nós indicamos qual é o seu.</p>
+            <p class="ficha__aviso"><strong>Vai a passeio?</strong> Brasileiro entra no Peru sem visto, com passaporte ou RG em bom estado.</p>
             <h4>O que está incluso</h4>
             <ul class="vistos">
-              <li>Consulta inicial gratuita para entender o seu objetivo</li>
-              <li>Lista exata de documentos para o seu caso</li>
-              <li>Acompanhamento do processo junto ao consulado ou embaixada</li>
-              <li>Atualizações a cada etapa, pelo WhatsApp</li>
+              <li>Lista de documentos do seu caso</li>
+              <li>Acompanhamento junto ao consulado</li>
+              <li>Novidades pelo WhatsApp</li>
               <!-- TROCAR: itens específicos deste serviço (tire o "hidden" ao preencher) -->
               <li hidden>TROCAR: itens específicos deste serviço</li>
             </ul>
@@ -438,21 +391,14 @@
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-passaporte-brasileiro">Passaporte brasileiro</h3>
-            <p class="ficha__desc">Emissão e renovação: agendamos na Polícia Federal e orientamos o que levar no dia.</p>
-            <dl class="ficha__dados">
-              <div><dt>País</dt><dd>Brasil</dd></div>
-              <div><dt>Modalidade</dt><dd>Emissão e renovação</dd></div>
-              <div><dt>Atendimento</dt><dd>Pelo WhatsApp</dd></div>
-              <div><dt>Pagamento</dt><dd>Até 10x sem juros</dd></div>
-            </dl>
+            <p class="ficha__desc">Emissão e renovação do seu passaporte.</p>
           </div>
           <div class="ficha__resto">
             <h4>O que está incluso</h4>
             <ul class="vistos">
-              <li>Consulta inicial gratuita para entender o seu objetivo</li>
-              <li>Lista exata de documentos para o seu caso</li>
-              <li>Acompanhamento de cada etapa da emissão ou renovação</li>
-              <li>Atualizações a cada etapa, pelo WhatsApp</li>
+              <li>Lista de documentos do seu caso</li>
+              <li>Agendamento na Polícia Federal</li>
+              <li>Novidades pelo WhatsApp</li>
               <!-- TROCAR: itens específicos deste serviço (tire o "hidden" ao preencher) -->
               <li hidden>TROCAR: itens específicos deste serviço</li>
             </ul>
@@ -468,21 +414,14 @@
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-intercambio">Intercâmbio</h3>
-            <p class="ficha__desc">Orientação completa para quem quer estudar ou trabalhar fora do Brasil.</p>
-            <dl class="ficha__dados">
-              <div><dt>País</dt><dd>À sua escolha</dd></div>
-              <div><dt>Modalidade</dt><dd>Estudo e trabalho no exterior</dd></div>
-              <div><dt>Atendimento</dt><dd>Online ou presencial</dd></div>
-              <div><dt>Pagamento</dt><dd>Até 10x sem juros</dd></div>
-            </dl>
+            <p class="ficha__desc">Para estudar ou trabalhar fora do Brasil.</p>
           </div>
           <div class="ficha__resto">
             <h4>O que está incluso</h4>
             <ul class="vistos">
-              <li>Consulta inicial gratuita para entender o seu objetivo</li>
-              <li>Lista exata de documentos para o seu caso</li>
-              <li>Orientação completa para estudar ou trabalhar fora do Brasil</li>
-              <li>Atualizações a cada etapa, pelo WhatsApp</li>
+              <li>Análise do seu objetivo</li>
+              <li>Lista de documentos do seu caso</li>
+              <li>Novidades pelo WhatsApp</li>
               <!-- TROCAR: itens específicos deste serviço (tire o "hidden" ao preencher) -->
               <li hidden>TROCAR: itens específicos deste serviço</li>
             </ul>
@@ -495,39 +434,33 @@
     </section>
 
     <!-- ==========================================================================
-         COMO FUNCIONA: as quatro etapas, em tabela: a parte do cliente e a
-         nossa.
+         COMO FUNCIONA: as quatro etapas, uma frase em cada.
          TROCAR/REVISAR: confirmar com a empresa o que ela faz em cada etapa.
          ========================================================================== -->
     <section class="como" id="como-funciona" aria-labelledby="titulo-como">
       <div class="como__topo">
         <h2 id="titulo-como" class="entrada">Como funciona</h2>
-        <p class="entrada">São quatro etapas. Em cada uma, você sabe o que é sua parte e o que é nossa.</p>
       </div>
       <ol class="etapas" role="list">
         <li class="etapa entrada">
           <span class="etapa__numero" aria-hidden="true">1</span>
           <h3>Conte o seu caso</h3>
-          <p><strong>Sua parte</strong> Dizer para onde quer ir, quando e se já teve visto.</p>
-          <p><strong>Nossa parte</strong> Analisamos o caso sem custo e indicamos o visto certo, ou avisamos se ele não é necessário.</p>
+          <p>Analisamos sem custo e indicamos o visto certo.</p>
         </li>
         <li class="etapa entrada">
           <span class="etapa__numero" aria-hidden="true">2</span>
           <h3>Reúna os documentos</h3>
-          <p><strong>Sua parte</strong> Separar o que está na lista.</p>
-          <p><strong>Nossa parte</strong> Montamos a lista do seu caso e preenchemos o formulário com você.</p>
+          <p>Enviamos a lista e preenchemos o formulário com você.</p>
         </li>
         <li class="etapa entrada">
           <span class="etapa__numero" aria-hidden="true">3</span>
           <h3>Biometria e entrevista</h3>
-          <p><strong>Sua parte</strong> Comparecer no dia, quando o consulado pede.</p>
-          <p><strong>Nossa parte</strong> Cuidamos dos agendamentos e preparamos você antes de ir.</p>
+          <p>Agendamos e preparamos você. No dia, você comparece.</p>
         </li>
         <li class="etapa entrada">
           <span class="etapa__numero" aria-hidden="true">4</span>
           <h3>Resposta do consulado</h3>
-          <p><strong>Sua parte</strong> Esperar a decisão, que é sempre do consulado.</p>
-          <p><strong>Nossa parte</strong> Acompanhamos o pedido e avisamos cada novidade pelo WhatsApp.</p>
+          <p>A decisão é do consulado. Nós acompanhamos e avisamos você.</p>
         </li>
       </ol>
       <a class="botao botao--acao entrada" href="https://wa.me/5592981265897?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20a%20consulta%20inicial%20gratuita." target="_blank" rel="noopener">Pedir a análise gratuita</a>
@@ -558,7 +491,6 @@
       </figure>
       <div class="ceu__texto">
         <p class="ceu__frase">Sua próxima viagem começa com o visto certo.</p>
-        <p>A análise inicial é gratuita, pelo WhatsApp.</p>
       </div>
     </div>
 
@@ -584,7 +516,7 @@
           </div>
           <div>
             <dt>Também em</dt>
-            <dd>Brasília-DF e online para todo o Brasil. Em español, para toda a América Latina.</dd>
+            <dd>Brasília-DF e online</dd>
           </div>
         </dl>
       </div>
@@ -622,28 +554,8 @@
       <div class="daqui__textos">
         <h2 id="titulo-daqui" class="entrada">O consulado é longe.<br />Nós somos de Manaus.</h2>
         <p class="daqui__apoio entrada">
-          Manaus não faz entrevista de visto americano. Para quem mora aqui, é
-          passagem, hotel e dia de trabalho, e um erro no formulário pode
-          custar outra viagem. Por isso preparamos tudo antes, aqui em Manaus.
+          Manaus não faz entrevista de visto americano, e um erro no formulário pode custar outra viagem. Por isso preparamos tudo antes, aqui na cidade.
         </p>
-        <div class="daqui__listas entrada">
-          <div>
-            <h3>Sem sair de Manaus</h3>
-            <ul class="vistos">
-              <li>Formulário DS-&#8288;160 preenchido com você</li>
-              <li>Documentos conferidos</li>
-              <li>Taxa explicada e datas agendadas</li>
-              <li>Preparo para a entrevista</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Só o que exige viagem</h3>
-            <ul class="vistos">
-              <li>Fotos e digitais no CASV</li>
-              <li>Entrevista com o cônsul</li>
-            </ul>
-          </div>
-        </div>
       </div>
       <figure class="daqui__mapa entrada">
         <img src="images/mapa-brasil.svg" alt="" width="800" height="800" loading="lazy" />
@@ -667,7 +579,7 @@
           <text x="774" y="306" text-anchor="end">Recife</text>
           <text x="476" y="706">Porto Alegre</text>
         </svg>
-        <figcaption>As cinco cidades com entrevista de visto americano no Brasil. Em Brasília, também atendemos.</figcaption>
+        <figcaption>As cinco cidades com entrevista de visto americano.</figcaption>
       </figure>
     </section>
 
@@ -690,10 +602,7 @@
           </h3>
           <div class="pergunta__resposta" id="resposta-garantia">
             <p>
-              Não, e desconfie de quem garante. A decisão é sempre do consulado
-              ou da embaixada de cada país. Nosso trabalho é montar a
-              documentação certa para o seu caso e acompanhar cada etapa do
-              processo, para você chegar preparado.
+              Não, e desconfie de quem garante. A decisão é sempre do consulado. Nosso trabalho é deixar você bem preparado.
             </p>
           </div>
         </article>
@@ -705,36 +614,7 @@
           </h3>
           <div class="pergunta__resposta" id="resposta-consulado">
             <p>
-              Não. Somos uma empresa privada de assessoria, sem ligação com governos,
-              consulados ou embaixadas. Você também pode fazer o pedido sozinho,
-              pelos sites oficiais. Nosso trabalho é evitar erro e retrabalho.
-            </p>
-          </div>
-        </article>
-        <article class="pergunta" id="duvida-consulta">
-          <h3>
-            <button type="button" class="pergunta__botao" aria-expanded="false" aria-controls="resposta-consulta">
-              <span>A primeira consulta é paga?</span>
-            </button>
-          </h3>
-          <div class="pergunta__resposta" id="resposta-consulta">
-            <p>
-              Não. Você conta o seu objetivo (turismo, estudo ou trabalho) e
-              recebe uma análise inicial sem custo, pelo WhatsApp. Os honorários
-              podem ser parcelados em até 10x sem juros no cartão.
-            </p>
-          </div>
-        </article>
-        <article class="pergunta" id="duvida-renovacao">
-          <h3>
-            <button type="button" class="pergunta__botao" aria-expanded="false" aria-controls="resposta-renovacao">
-              <span>Vocês fazem renovação de visto?</span>
-            </button>
-          </h3>
-          <div class="pergunta__resposta" id="resposta-renovacao">
-            <p>
-              Sim. No visto americano atendemos tanto o primeiro visto quanto a
-              renovação, para turismo ou negócios.
+              Não. Somos uma assessoria privada. Você também pode fazer o pedido sozinho, pelos sites oficiais.
             </p>
           </div>
         </article>
@@ -746,10 +626,7 @@
           </h3>
           <div class="pergunta__resposta" id="resposta-onde">
             <p>
-              Para o visto americano, quase sempre sim: as entrevistas são em
-              Brasília, São Paulo, Rio de Janeiro, Recife e Porto Alegre. Alguns
-              casos de renovação podem dispensar a entrevista, e conferimos se
-              é o seu.
+              Para o visto americano, quase sempre sim. Algumas renovações podem dispensar a entrevista, e conferimos se é o seu caso.
             </p>
           </div>
         </article>
@@ -762,9 +639,7 @@
           <!-- TROCAR/REVISAR: confirmar a política da empresa sobre a taxa consular. -->
           <div class="pergunta__resposta" id="resposta-taxa">
             <p>
-              A taxa consular é cobrada pelo governo de cada país e é separada
-              dos honorários da assessoria. Na consulta inicial explicamos o
-              valor da taxa para o seu visto e como ela é paga.
+              Não. Ela é cobrada pelo governo de cada país, à parte. Na primeira análise informamos o valor.
             </p>
           </div>
         </article>
@@ -776,22 +651,7 @@
           </h3>
           <div class="pergunta__resposta" id="resposta-prazo">
             <p>
-              Depende do tipo de visto e da agenda de cada consulado, que muda
-              ao longo do ano. Na consulta inicial passamos a estimativa
-              atualizada para o seu caso.
-            </p>
-          </div>
-        </article>
-        <article class="pergunta" id="duvida-espanhol">
-          <h3>
-            <button type="button" class="pergunta__botao" aria-expanded="false" aria-controls="resposta-espanhol">
-              <span>Vocês atendem em espanhol?</span>
-            </button>
-          </h3>
-          <div class="pergunta__resposta" id="resposta-espanhol">
-            <p>
-              Sí. Para clientes de língua espanhola, o atendimento é pelo
-              WhatsApp <a href="https://wa.me/51939125188" lang="es">+51 939 125 188</a>.
+              Depende do visto e da agenda do consulado. Na primeira análise passamos a estimativa atual.
             </p>
           </div>
         </article>
@@ -806,11 +666,10 @@
     <section class="contato" id="contato" aria-labelledby="titulo-contato">
       <div class="contato__textos">
         <h2 id="titulo-contato" class="entrada">Fale com a nossa equipe</h2>
-        <p class="entrada">Preencha os dados e a mensagem sai pronta no WhatsApp. A primeira análise é gratuita.</p>
+        <p class="entrada">Preencha e a mensagem sai pronta no WhatsApp.</p>
         <dl class="linhas entrada">
           <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5592981265897" target="_blank" rel="noopener">(92) 98126-5897</a></dd></div>
           <div><dt>En español</dt><dd><a href="https://wa.me/51939125188" target="_blank" rel="noopener" lang="es">+51 939 125 188</a></dd></div>
-          <div><dt>Endereço</dt><dd><a href="https://www.google.com/maps?q=Rua%20Costa%20Azevedo,%209,%20Centro,%20Manaus%20-%20AM" target="_blank" rel="noopener">Rua Costa Azevedo, 9, sala 901, Centro, Manaus</a></dd></div>
         </dl>
       </div>
       <form
@@ -871,23 +730,11 @@
       <div class="rodape__empresa">
         <p class="rodape__marca"><img src="images/logo.svg" alt="" width="44" height="44" /><span translate="no">Amazon Visto</span></p>
         <p>
-          Assessoria de vistos, passaporte e intercâmbio, com sala no Centro de
-          Manaus e atendimento online para todo o país.
+          Assessoria de vistos, passaporte e intercâmbio em Manaus.
         </p>
         <p class="rodape__cnpj" hidden>Amazon Visto · CNPJ TROCAR</p>
         <a class="rodape__reclame" href="TROCAR" target="_blank" rel="noopener" hidden>Reputação no Reclame Aqui</a>
       </div>
-      <nav aria-label="Serviços">
-        <h2>Serviços</h2>
-          <ul>
-            <li><a href="#visto-americano">Visto americano</a></li>
-            <li><a href="#visto-canadense">Visto canadense</a></li>
-            <li><a href="#visto-chines">Visto chinês</a></li>
-            <li><a href="#visto-peruano">Visto peruano</a></li>
-            <li><a href="#passaporte-brasileiro">Passaporte</a></li>
-            <li><a href="#intercambio">Intercâmbio</a></li>
-          </ul>
-        </nav>
         <nav aria-label="A empresa">
           <h2>A empresa</h2>
           <ul>
