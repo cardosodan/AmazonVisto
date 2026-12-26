@@ -49,9 +49,9 @@
   <!-- A foto da capa é a primeira coisa grande da página (o LCP): o
        navegador começa a baixar a AVIF dela antes de ler o resto do HTML.
        Mesmo srcset e sizes do <picture> da capa (senão baixa duas vezes). -->
-  <link rel="preload" as="image" type="image/avif" imagesrcset="images/banner-640.avif 640w, images/banner-960.avif 960w, images/banner-1280.avif 1280w, images/banner-1600.avif 1600w, images/banner-1920.avif 1920w" imagesizes="(min-width: 900px) 132vw, 200vw" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/avif" imagesrcset="images/banner-640.avif 640w, images/banner-960.avif 960w, images/banner-1280.avif 1280w, images/banner-1600.avif 1600w, images/banner-1920.avif 1920w" imagesizes="(min-width: 900px) 90vw, 150vw" fetchpriority="high" />
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=c277d7d78a" />
+  <link rel="stylesheet" href="css/style.css?v=e3612fcf1f" />
 
 </head>
 <body>
@@ -89,17 +89,18 @@
 
   <main id="conteudo">
     <!-- ==========================================================================
-         CAPA: o avião de frente, no centro da tela, com o texto embaixo dele, no
-         mesmo eixo; na faixa de baixo, três fatos.
+         CAPA: o avião na pista, de ponta a ponta, com o que a empresa faz, o
+         botão do WhatsApp e, na faixa de baixo, três fatos. No celular a foto
+         fica em cima e o texto embaixo.
          ========================================================================== -->
     <section class="capa" id="inicio">
       <figure class="capa__foto">
         <picture>
-          <source type="image/avif" srcset="images/banner-640.avif 640w, images/banner-960.avif 960w, images/banner-1280.avif 1280w, images/banner-1600.avif 1600w, images/banner-1920.avif 1920w" sizes="(min-width: 900px) 132vw, 200vw" />
+          <source type="image/avif" srcset="images/banner-640.avif 640w, images/banner-960.avif 960w, images/banner-1280.avif 1280w, images/banner-1600.avif 1600w, images/banner-1920.avif 1920w" sizes="(min-width: 900px) 90vw, 150vw" />
           <img
             src="images/banner-1280.webp"
             srcset="images/banner-640.webp 640w, images/banner-960.webp 960w, images/banner-1280.webp 1280w, images/banner-1600.webp 1600w, images/banner-1920.webp 1920w"
-            sizes="(min-width: 900px) 132vw, 200vw"
+            sizes="(min-width: 900px) 90vw, 150vw"
             alt="Avión en la pista del aeropuerto al atardecer"
             width="1920"
             height="1281"
@@ -125,20 +126,17 @@
     </section>
 
     <!-- ==========================================================================
-         SOBRE: o texto e o que dá para provar de um lado, a foto da sala do
-         outro.
+         SOBRE: quem é a empresa, com quem o cliente fala e o que dá para
+         provar, em linhas de tabela; ao lado, a foto da sala.
          TROCAR: nomes e fotos da equipe (com "hidden" até lá) e quem deu os
          dois prêmios.
          ========================================================================== -->
     <section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="sobre__textos">
         <h2 id="titulo-sobre" class="entrada">Una empresa de Manaus, con oficina en el Centro</h2>
         <p class="sobre__apoio entrada">
           Hablas con el mismo equipo desde el primer contacto hasta tener el pasaporte de vuelta, en nuestra oficina o en línea.
         </p>
-      <figure class="sobre__foto entrada">
-        <img src="images/sobre-900.webp" srcset="images/sobre-480.webp 480w, images/sobre-900.webp 900w" sizes="(min-width: 1024px) 600px, 100vw" alt="La oficina de Amazon Visto: mesa de atención y ventana al Centro de Manaus y al Río Negro" width="900" height="1100" loading="lazy" />
-        <figcaption>Nuestra oficina, con vista al Río Negro.</figcaption>
-      </figure>
         <dl class="linhas entrada">
           <div>
             <dt>Reconocimiento</dt>
@@ -153,12 +151,17 @@
         <ul class="sobre__equipe" hidden>
           <li>TROCAR: nombre y cargo</li>
         </ul>
+      </div>
+      <figure class="sobre__foto entrada">
+        <img src="images/sobre-900.webp" srcset="images/sobre-480.webp 480w, images/sobre-900.webp 900w" sizes="(min-width: 1024px) 40vw, (min-width: 768px) 60vw, 100vw" alt="La oficina de Amazon Visto: mesa de atención y ventana al Centro de Manaus y al Río Negro" width="900" height="1100" loading="lazy" />
+        <figcaption>Nuestra oficina, con vista al Río Negro.</figcaption>
+      </figure>
     </section>
 
     <!-- ==========================================================================
-         SERVIÇOS: a faixa de seis opções abre a ficha embaixo (main.js,
-         "ativarServicos"). A faixa fica grudada em cima enquanto a ficha
-         passa, para trocar de serviço com
+         SERVIÇOS: a lista à esquerda abre a ficha à direita (main.js,
+         "ativarServicos"). A lista fica grudada enquanto a ficha passa, no
+         computador ao lado e no celular em cima, para trocar de serviço com
          um toque. Cada ficha tem o próprio endereço (#visto-americano). Sem
          JS, todas as fichas aparecem. Para incluir um serviço, copie uma
          linha da lista e a ficha dela e troque o nome.
@@ -172,18 +175,18 @@
       </div>
 
       <ul class="servicos__lista" id="listaServicos" role="list">
-        <li><a class="servico" href="#visto-americano" data-servico="visto-americano"><span class="servico__nome">Estados Unidos</span></a></li>
-        <li><a class="servico" href="#visto-canadense" data-servico="visto-canadense"><span class="servico__nome">Canadá</span></a></li>
-        <li><a class="servico" href="#visto-chines" data-servico="visto-chines"><span class="servico__nome">China</span></a></li>
-        <li><a class="servico" href="#visto-peruano" data-servico="visto-peruano"><span class="servico__nome">Perú</span></a></li>
-        <li><a class="servico" href="#passaporte-brasileiro" data-servico="passaporte-brasileiro"><span class="servico__nome">Pasaporte</span></a></li>
-        <li><a class="servico" href="#intercambio" data-servico="intercambio"><span class="servico__nome">Intercambio</span></a></li>
+        <li><a class="servico" href="#visto-americano" data-servico="visto-americano"><span class="servico__nome">Estados Unidos</span><span class="servico__fato">Visa americana: primera y renovación</span></a></li>
+        <li><a class="servico" href="#visto-canadense" data-servico="visto-canadense"><span class="servico__nome">Canadá</span><span class="servico__fato">Visa canadiense de visitante (TRV)</span></a></li>
+        <li><a class="servico" href="#visto-chines" data-servico="visto-chines"><span class="servico__nome">China</span><span class="servico__fato">Visa china: más de 30 días</span></a></li>
+        <li><a class="servico" href="#visto-peruano" data-servico="visto-peruano"><span class="servico__nome">Perú</span><span class="servico__fato">Visa peruana: en portugués o español</span></a></li>
+        <li><a class="servico" href="#passaporte-brasileiro" data-servico="passaporte-brasileiro"><span class="servico__nome">Pasaporte</span><span class="servico__fato">Brasileño: emisión y renovación</span></a></li>
+        <li><a class="servico" href="#intercambio" data-servico="intercambio"><span class="servico__nome">Intercambio</span><span class="servico__fato">Estudio y trabajo fuera de Brasil</span></a></li>
       </ul>
 
       <div class="fichas" id="fichas">
         <article class="ficha" id="visto-americano" aria-labelledby="titulo-visto-americano">
           <figure class="ficha__foto" style="--foco: 50% 30%">
-            <img src="images/produto-1-800.webp" srcset="images/produto-1-480.webp 480w, images/produto-1-800.webp 800w" sizes="(min-width: 1024px) 600px, (min-width: 640px) 42vw, 92vw" alt="La Estatua de la Libertad, en Nueva York, al anochecer" width="800" height="800" loading="lazy" />
+            <img src="images/produto-1-800.webp" srcset="images/produto-1-480.webp 480w, images/produto-1-800.webp 800w" sizes="(min-width: 1024px) 320px, (min-width: 640px) 38vw, 92vw" alt="La Estatua de la Libertad, en Nueva York, al anochecer" width="800" height="800" loading="lazy" />
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-americano">Visa americana</h3>
@@ -206,7 +209,7 @@
 
         <article class="ficha" id="visto-canadense" aria-labelledby="titulo-visto-canadense">
           <figure class="ficha__foto">
-            <img src="images/produto-2-800.webp" srcset="images/produto-2-480.webp 480w, images/produto-2-800.webp 800w" sizes="(min-width: 1024px) 600px, (min-width: 640px) 42vw, 92vw" alt="Toronto al atardecer, con la CN Tower" width="800" height="800" loading="lazy" />
+            <img src="images/produto-2-800.webp" srcset="images/produto-2-480.webp 480w, images/produto-2-800.webp 800w" sizes="(min-width: 1024px) 320px, (min-width: 640px) 38vw, 92vw" alt="Toronto al atardecer, con la CN Tower" width="800" height="800" loading="lazy" />
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-canadense">Visa canadiense</h3>
@@ -230,7 +233,7 @@
 
         <article class="ficha" id="visto-chines" aria-labelledby="titulo-visto-chines">
           <figure class="ficha__foto">
-            <img src="images/produto-3-800.webp" srcset="images/produto-3-480.webp 480w, images/produto-3-800.webp 800w" sizes="(min-width: 1024px) 600px, (min-width: 640px) 42vw, 92vw" alt="La Gran Muralla China entre montañas" width="800" height="800" loading="lazy" />
+            <img src="images/produto-3-800.webp" srcset="images/produto-3-480.webp 480w, images/produto-3-800.webp 800w" sizes="(min-width: 1024px) 320px, (min-width: 640px) 38vw, 92vw" alt="La Gran Muralla China entre montañas" width="800" height="800" loading="lazy" />
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-chines">Visa china</h3>
@@ -254,7 +257,7 @@
 
         <article class="ficha" id="visto-peruano" aria-labelledby="titulo-visto-peruano">
           <figure class="ficha__foto">
-            <img src="images/produto-4-800.webp" srcset="images/produto-4-480.webp 480w, images/produto-4-800.webp 800w" sizes="(min-width: 1024px) 600px, (min-width: 640px) 42vw, 92vw" alt="Machu Picchu, en Perú, entre las montañas" width="800" height="800" loading="lazy" />
+            <img src="images/produto-4-800.webp" srcset="images/produto-4-480.webp 480w, images/produto-4-800.webp 800w" sizes="(min-width: 1024px) 320px, (min-width: 640px) 38vw, 92vw" alt="Machu Picchu, en Perú, entre las montañas" width="800" height="800" loading="lazy" />
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-peruano">Visa peruana</h3>
@@ -278,7 +281,7 @@
 
         <article class="ficha" id="passaporte-brasileiro" aria-labelledby="titulo-passaporte-brasileiro">
           <figure class="ficha__foto">
-            <img src="images/produto-5-800.webp" srcset="images/produto-5-480.webp 480w, images/produto-5-800.webp 800w" sizes="(min-width: 1024px) 600px, (min-width: 640px) 42vw, 92vw" alt="Río de Janeiro visto desde lo alto, con las montañas al fondo" width="800" height="800" loading="lazy" />
+            <img src="images/produto-5-800.webp" srcset="images/produto-5-480.webp 480w, images/produto-5-800.webp 800w" sizes="(min-width: 1024px) 320px, (min-width: 640px) 38vw, 92vw" alt="Río de Janeiro visto desde lo alto, con las montañas al fondo" width="800" height="800" loading="lazy" />
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-passaporte-brasileiro">Pasaporte brasileño</h3>
@@ -301,7 +304,7 @@
 
         <article class="ficha" id="intercambio" aria-labelledby="titulo-intercambio">
           <figure class="ficha__foto">
-            <img src="images/produto-6-800.webp" srcset="images/produto-6-480.webp 480w, images/produto-6-800.webp 800w" sizes="(min-width: 1024px) 600px, (min-width: 640px) 42vw, 92vw" alt="Estudiantes en un aula" width="800" height="800" loading="lazy" />
+            <img src="images/produto-6-800.webp" srcset="images/produto-6-480.webp 480w, images/produto-6-800.webp 800w" sizes="(min-width: 1024px) 320px, (min-width: 640px) 38vw, 92vw" alt="Estudiantes en un aula" width="800" height="800" loading="lazy" />
           </figure>
           <div class="ficha__cabeca">
             <h3 id="titulo-intercambio">Intercambio</h3>
@@ -415,7 +418,7 @@
         class="visita__foto"
         src="assets/ponte-rio-negro-manaus-brasil-1280.webp"
         srcset="assets/ponte-rio-negro-manaus-brasil-640.webp 640w, assets/ponte-rio-negro-manaus-brasil-960.webp 960w, assets/ponte-rio-negro-manaus-brasil-1280.webp 1280w, assets/ponte-rio-negro-manaus-brasil-1600.webp 1600w, assets/ponte-rio-negro-manaus-brasil-1920.webp 1920w"
-        sizes="(min-width: 1024px) 75vw, 100vw"
+        sizes="(min-width: 1024px) 60vw, 100vw"
         alt="Manaus vista desde lo alto, con el Puente Río Negro al fondo"
         width="1920"
         height="1275"

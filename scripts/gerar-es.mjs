@@ -169,6 +169,7 @@ const TEXTOS = [
   ["<li>TROCAR: nome e função</li>", "<li>TROCAR: nombre y cargo</li>"],
   ["A sala da Amazon Visto: mesa de atendimento e janela para o Centro de Manaus e o Rio Negro", "La oficina de Amazon Visto: mesa de atención y ventana al Centro de Manaus y al Río Negro"],
   ["A Estátua da Liberdade, em Nova York, ao anoitecer", "La Estatua de la Libertad, en Nueva York, al anochecer"],
+  ["Visto chinês: mais de 30 dias", "Visa china: más de 30 días"],
   ["class=\"entrada\">Como funciona</h2>", "class=\"entrada\">Cómo funciona</h2>"],
   ["Conte o seu caso", "Cuéntanos tu caso"],
   ["Mapa do Brasil com as rotas de Manaus para Brasília, São Paulo, Rio de Janeiro, Recife e Porto Alegre", "Mapa de Brasil con las rutas de Manaus a Brasilia, São Paulo, Río de Janeiro, Recife y Porto Alegre"],
@@ -197,6 +198,11 @@ const TEXTOS = [
 
   // Serviços: lista e fichas
   [`<span class="servico__nome">Peru</span>`, `<span class="servico__nome">Perú</span>`],
+  ["Visto americano: primeiro e renovação", "Visa americana: primera y renovación"],
+  ["Visto canadense de visitante (TRV)", "Visa canadiense de visitante (TRV)"],
+  ["Visto peruano: em português ou español", "Visa peruana: en portugués o español"],
+  ["Brasileiro: emissão e renovação", "Brasileño: emisión y renovación"],
+  ["Estudo e trabalho fora do Brasil", "Estudio y trabajo fuera de Brasil"],
   ["Toronto ao entardecer, com a CN Tower", "Toronto al atardecer, con la CN Tower"],
   ["A Grande Muralha da China entre montanhas", "La Gran Muralla China entre montañas"],
   ["Machu Picchu, no Peru, entre as montanhas", "Machu Picchu, en Perú, entre las montañas"],
