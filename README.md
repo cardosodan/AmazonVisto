@@ -39,6 +39,8 @@ por âncoras, em vez de `sobre.html`, `contato.html` separados. Motivos:
 site-institucional-estatico/
 ├── index.html          → todo o conteúdo do site (seções comentadas)
 ├── es.html             → versão em espanhol, GERADA do index.html (ver seção 4b)
+├── privacidade.html    → o que o site faz com os dados do visitante
+├── MELHORIAS.md        → próximas melhorias: o que depende da empresa e o que não
 ├── PRODUCT.md          → o que é verdade sobre a empresa (público, provas, limites)
 ├── DESIGN.md           → o sistema visual do site (cores, letra, o balão, regras)
 ├── css/
@@ -49,17 +51,19 @@ site-institucional-estatico/
 ├── fonts/
 │   └── chillax-400/500/600.woff2 → a fonte do site, servida do próprio site
 ├── images/
-│   ├── logo.webp           → logomarca (barra, conversa)
+│   ├── logo.svg            → logomarca em vetor (barra, conversa, rodapé)
+│   ├── mapa-brasil.svg     → mapa da seção "O consulado é longe" (gerado)
 │   ├── favicon.png          → ícone da aba do navegador
 │   ├── banner.webp          → o avião na pista (capa)
 │   ├── sobre.webp           → foto da sala (seção "Quem somos")
 │   ├── guilhoche-roseta.svg → a impressão de segurança dos documentos (gerada)
 │   ├── produto-1.webp a produto-6.webp → fotos dos seis serviços
 │   ├── produto-7.webp a produto-12.webp → reservas para serviços novos
-│   └── og-image.jpg         → imagem que aparece ao compartilhar o link
+│   └── compartilhar.jpg     → imagem que aparece ao compartilhar o link
 ├── assets/              → fotos e vídeo de coleções abertas, com crédito
 ├── scripts/
 │   ├── gerar-es.mjs       → gera o es.html (traduções na lista TEXTOS)
+│   ├── gerar-mapa.mjs     → desenha o mapa do Brasil (images/mapa-brasil.svg)
 │   └── gerar-guilhoche.mjs → desenha os guilhoches (images/guilhoche-*.svg)
 └── README.md            → este arquivo
 ```
@@ -175,21 +179,22 @@ o `srcset` e o `sizes` nos dois lugares, que precisam ser iguais.
 
 | Arquivo (mestre) | Onde aparece | Tamanho recomendado |
 |---|---|---|
-| `logo.webp` | Barra, conversa da capa (a página usa o `logo-128.webp`) | Quadrado, 320×320px |
-| `favicon.png` | Aba do navegador | Quadrado, 64×64px |
+| `logo.svg` | Barra, conversa da capa, 404 e privacidade | Vetor |
+| `favicon.png` | Aba do navegador | Quadrado, 96×96px (`apple-touch-icon.png`: 180×180px) |
 | `banner.webp` | Capa, ao lado da página do passaporte | 1920×1281px (paisagem) |
 | `sobre.webp` | Seção "Quem somos" (recortada no balão) | 900×1100px (retrato) |
-| `produto-2.webp` … `produto-6.webp` | Fichas dos serviços (páginas de visto) | 800×800px (quadrado) |
-| `og-image.jpg` | Preview ao compartilhar o link (WhatsApp etc.) | 1200×630px |
+| `produto-1.webp` … `produto-6.webp` | Fichas dos serviços (páginas de visto) | 800×800px (quadrado) |
+| `compartilhar.jpg` | Preview ao compartilhar o link (WhatsApp etc.) | 1200×630px |
 
 **A conversa da capa.** O balão dourado é uma conversa de verdade. Cada
 botão de resposta (`<button class="resposta" data-servico="...">`) tem, no
 bloco escondido `.conversa__roteiro`, um parágrafo com o mesmo nome em
 `data-resposta`: o texto dele é o que a Amazon Visto "responde", e o
 `data-mensagem` é a mensagem que fica pronta para o WhatsApp. A linha de
-presença ("online agora" ou "visto por último … às 18:00") usa a hora de
-Manaus e o horário de atendimento escrito no `main.js` (função
-`ativarConversa`); ao mudar o horário, mude lá e no texto do rodapé.
+presença diz se a empresa está em horário de atendimento, pela hora de
+Manaus e pelo horário escrito no `main.js` (função `ativarConversa`); ao
+mudar o horário, mude lá, nos `data-aberto`/`data-fechado`, no "Onde a
+gente atende" e no rodapé. Nunca diz que há alguém "online": o site não sabe.
 
 **Serviços ("Para onde você vai?").** Os destinos são o painel de partidas
 do aeroporto. Cada serviço tem duas peças ligadas pelo mesmo nome (ex.:
@@ -215,8 +220,8 @@ embarque, cada opção de serviço diz o destino em `data-destino`
 (`"JFK:Para Nova York"`); passaporte e intercâmbio não têm, então o código
 gira pelos destinos de `data-mundo`.
 
-As fotos e o vídeo de `assets/` (Teatro Amazonas, Ponte Rio Negro,
-passaporte e cartão de embarque, nuvens pela janela do avião) vêm de
+As fotos e o vídeo de `assets/` (Teatro Amazonas, Ponte Rio Negro, nuvens
+pela janela do avião) vêm de
 coleções abertas, com fonte e licença em `assets/credits.json` e o crédito
 no rodapé. O carimbo de passaporte de Belize ficou de reserva; se voltar a
 usar, credite no rodapé.
@@ -254,7 +259,7 @@ No `<head>` do `index.html`:
 ...
 <meta property="og:title" content="..." />
 <meta property="og:description" content="..." />
-<meta property="og:image" content="https://www.dominio-real-do-cliente.com.br/images/og-image.jpg" />
+<meta property="og:image" content="https://www.dominio-real-do-cliente.com.br/images/compartilhar.jpg" />
 <meta property="og:url" content="https://www.dominio-real-do-cliente.com.br/" />
 ```
 
@@ -416,7 +421,8 @@ node scripts/publicar.mjs
 ```
 
 Ele calcula a versão pelo conteúdo do CSS e do JS (muda sozinha quando o
-arquivo muda, e só então) no `index.html` e no `404.html`, e gera o
+arquivo muda, e só então) no `index.html`, no `404.html` e no
+`privacidade.html`, e gera o
 `es.html`. Sem isso, quem já visitou o site continua vendo o visual antigo
 com o HTML novo.
 
@@ -444,6 +450,7 @@ no fim) nestes arquivos, e rode o `gerar-es.mjs`:
   dados para o Google (`url`, `logo`, `image` no `application/ld+json`);
 - `scripts/gerar-es.mjs`: o `og:url` e o `canonical` da versão em espanhol;
 - `404.html`: o `<base>`;
+- `privacidade.html`: o `canonical`;
 - `robots.txt` e `sitemap.xml`.
 
 No GitHub Pages de um repositório (`usuario.github.io/Repositorio/`), o

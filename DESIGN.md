@@ -236,23 +236,24 @@ Seis passos em `clamp()`. Em 1440px: 15 / 19 / 26 / 36 / 64 / 76px. Em 390px: 14
 
 ## Layout
 
-**Grade e margens.** Mobile-first. Margem lateral `--margem` (20px a 72px); ritmo vertical entre seções `--entre` (64px a 112px); barra fixa de `--altura-barra` (72px), com `scroll-padding-top` de 72px + 16px. Pontos de quebra: 640px, 768px, 900px, 1024px. A partir de 1024px, provas e dúvidas usam 3/12 para o título e 9/12 para o conteúdo; serviços usa 5fr | 6fr (título e painel | ficha).
+**Grade e margens.** Mobile-first. Margem lateral `--margem` (20px a 72px; 80px a partir de 1024px, a largura do botão flutuante mais um respiro, para ele nunca cobrir o conteúdo); ritmo vertical entre seções `--entre` (64px a 112px); barra fixa de `--altura-barra` (72px), com `scroll-padding-top` de 72px + 16px. Pontos de quebra: 640px, 768px, 900px, 1024px e 1180px (só a barra). A partir de 1024px, dúvidas usam 3/12 para o título e 9/12 para o conteúdo; serviços usa 5fr | 6fr (título e painel | ficha).
 
 **Sequência de campos** (o fundo de cada seção, de cima para baixo):
 1. **Capa** (`--noite`): moldura de 12px (`moldura-capa`) em volta das peças. A página do passaporte em papel, com a listra no topo; a foto do avião; a conversa dourada. A partir de 900px, duas colunas iguais em `100svh`, com a conversa sobre o pé da foto.
-2. **Serviços** (`--papel` + `--grao`): o painel de partidas (um quadro azul-marinho, compacto) e a ficha aberta, direto no papel, sempre lado a lado, com o painel grudado no alto da tela (`position: sticky`) enquanto a ficha passa: trocar de serviço é um toque, sem voltar para cima (pedido do cliente). A partir de 1280px, duas colunas (5fr | 6fr): título e painel à esquerda, a ficha à direita ocupando as duas linhas (`grid-template-rows: auto 1fr`). Até 1279px, o título em cima e, embaixo, a coluna estreita de plaquetas (`--trilho`, de 92px a 150px) ao lado da ficha. A ficha se arruma pela largura que tem (contêiner `fichas`): a partir de 460px, a foto ao lado do nome e as listas em duas colunas.
-3. **Provas** (`--noite`, guilhoche dourado): as falas douradas em fio, uma embaixo da outra.
-4. **Sobre** (`--tinta`): campo azul-marinho; a foto da sala na máscara de 38%, inteira, com o respiro da seção em volta (até 560px no desktop).
-5. **Dúvidas** (`--noite`): perguntas à direita, respostas à esquerda, como numa conversa.
+2. **Quem somos** (`--tinta`): a empresa, com quem se fala, as provas em falas douradas curtas e a foto da sala num balão dourado com legenda.
+3. **Serviços** (`--papel` + `--grao`): o painel de partidas (um quadro azul-marinho, compacto) e a ficha aberta, direto no papel, sempre lado a lado, com o painel grudado no alto da tela (`position: sticky`) enquanto a ficha passa: trocar de serviço é um toque, sem voltar para cima (pedido do cliente). A partir de 1280px, duas colunas (5fr | 6fr): título e painel à esquerda, a ficha à direita ocupando as duas linhas (`grid-template-rows: auto 1fr`). Até 1279px, o título em cima e, embaixo, a coluna estreita de plaquetas (`--trilho`, de 92px a 150px) ao lado da ficha. A ficha se arruma pela largura que tem (contêiner `fichas`): a partir de 460px, a foto ao lado do nome e as listas em duas colunas.
+4. **Como funciona** (`--noite`): quatro etapas ligadas por um fio pontilhado; em cada uma, o balão de papel diz a parte do cliente ("Você") e o dourado, a da empresa ("A gente").
+5. **A janela** (`--cabine`, a parede da cabine): a cena das nuvens. A cena gruda na tela e a rolagem leva a câmera até uma janela de avião de verdade, até o céu tomar a tela; no fim, as duas falas da Amazon Visto chegam sobre ele.
 6. **Visite** (foto de Manaus vista do alto): o cartão de visita em papel e o mapa do Google com o endereço, numa moldura de papel de 6px. A partir de 900px a foto cobre a seção inteira (`82svh`), com o cartão à esquerda (27rem) e o mapa à direita (até 40rem, na altura do cartão, mínimo 420px); no celular, o mapa vem embaixo do cartão, com 300px de altura.
-7. **A janela** (`--cabine`, a parede da cabine): a cena das nuvens. A cena gruda na tela e a rolagem leva a câmera até uma janela de avião de verdade, até o céu tomar a tela; no fim, as duas falas da Amazon Visto chegam sobre ele.
-8. **Contato** (`--noite`, guilhoche dourado): o cartão de embarque sozinho, no centro (até 880px).
-9. **Rodapé** (`--noite`): a listra fina do correio aéreo e, abaixo, o verso do cartão-postal com a borda de cima recortada.
+7. **O consulado é longe** (`--papel` + `--grao`): o maior diferencial, com o mapa (`mapa-brasil.svg`, Amazonas em `--tinta`) e as rotas de Manaus até as cinco cidades com entrevista de visto americano; Brasília em vermelho, porque a empresa também atende lá.
+8. **Dúvidas** (`--noite`): perguntas à direita, respostas à esquerda, como numa conversa.
+9. **Contato** (`--noite`, guilhoche dourado): o cartão de embarque (até 880px), com a prévia da mensagem, e os canais diretos embaixo.
+10. **Rodapé** (`--noite`): a listra fina do correio aéreo e, abaixo, o verso do cartão-postal com a borda de cima recortada.
 
 **Decisões de tamanho no celular (390px).**
 - Botão principal com altura mínima de 58px; botão pequeno 46px; respostas rápidas e botão do menu 44px; perguntas 56px; campos 50px; botão flutuante 56px, afastado do `safe-area-inset`.
 - A capa abre com o avião: a foto vem primeiro (`order: -1`, `46svh`, entre 280px e 480px, foco em 54% 40%), a página do passaporte sobe 56px sobre o pé dela (recuada 10px de cada lado) e a conversa vem depois, inteira.
-- Até 1024px os cinco links ficam no menu: um painel que desce da barra e cobre a tela inteira abaixo dela, com os links em `--t-titulo`; aberto, o botão diz "Fechar" (`data-texto-fechar`).
+- Até 1179px os seis links ficam no menu: um painel que desce da barra e cobre a tela inteira abaixo dela, com os links em `--t-titulo`; aberto, o botão diz "Fechar" (`data-texto-fechar`).
 - Até 1279px o painel é a coluna estreita ao lado da ficha: cada plaqueta tem o código em cima e o nome embaixo (13px a 14px, quebra só entre palavras; "Intercâmbio", o mais longo, cabe inteiro a 92px), sem a hora local, o que é cada destino e o pé "Partidas de Manaus", que voltam no painel inteiro a partir de 1280px (códigos e horas em `--t-texto`). O dourado marca a escolha; o tique duplo só aparece no painel inteiro.
 - Listra do envelope com 24px de altura (40px a partir de 640px); listra fina com 8px (10px).
 - Carimbo da capa com 76px (até 128px no desktop); carimbo da ficha com 76px (até 116px).
@@ -320,12 +321,12 @@ O botão é um balão: a ação que manda a mensagem.
 
 ### Navigation
 - **Barra** (`.barra`): fixa, `--noite`, 72px; marca com o escudo em círculo e o nome em `--t-destaque`.
-- **Desktop (a partir de 1024px):** links em linha, `--t-texto` 500, sublinhado de 2px que aparece em `--ouro` no hover (só com mouse).
+- **Desktop (a partir de 1180px):** links em linha, `--t-texto` 500, sublinhado de 2px que aparece em `--ouro` no hover (só com mouse).
 - **Celular e tablet:** o botão "Menu" abre um painel que desce da barra e cobre a tela abaixo dela (entra em 0.5s com `--ease-gaveta`, sai em 0.3s com `--ease-out`); fechado, fica inteiro acima da tela e com `visibility: hidden`. Aberto, o botão diz "Fechar". Fecha com Esc ou ao tocar num link; rótulos em `data-rotulo-abrir`, `data-rotulo-fechar` e `data-texto-fechar`.
 
 ### A conversa da capa (signature)
 O balão dourado (`.conversa`) com o rabinho em cima à esquerda: no desktop, no pé da foto do avião; no celular, logo abaixo da página do passaporte.
-- **Topo:** logo e a linha de presença (`#presenca`), calculada na hora de Manaus (`America/Manaus`): "online agora" de segunda a sexta, das 9h às 18h; fora disso, "visto por último {dia} às 18:00", com `{dia}` = hoje (depois das 18h num dia útil), sexta (domingo, ou segunda antes das 9h) ou ontem. Recalcula na virada de cada minuto e quando a aba volta a ficar visível. Os textos vêm dos `data-*` do HTML.
+- **Topo:** logo e a linha de presença (`#presenca`): na hora de Manaus, diz se a empresa está em horário de atendimento (`data-aberto`) ou qual é o horário (`data-fechado`). Não simula "online" nem "visto por último": o site não sabe quem está do outro lado.
 - **Mensagens:** a Amazon Visto fala direto no dourado (`.msg--deles`, sem balão próprio; a abertura em `--t-destaque` 600); o cliente fala num balão de papel (`.msg--minha`). Cada mensagem leva a hora de Manaus.
 - **Roteiro (`ativarConversa` no main.js):** tocar numa resposta rápida limpa a conversa até a saudação, publica a mensagem do cliente com o tique duplo cinza e carrega a mensagem pronta (`data-mensagem`) no compositor. Aos **450ms** o tique fica "visto" (`.e-vista`, `--tinta`) e aparecem os três pontos de "digitando"; **1100ms** depois chega a resposta (`data-resposta`). Uma escolha nova cancela a anterior (contador de rodada).
 - **Compositor:** com JS, só aparece quando a resposta chega (`.conversa.e-respondida`); antes disso, o caminho direto é o botão da página do passaporte. Sem JS, o formulário aparece e envia sozinho (`action` do wa.me). Enviar abre `wa.me/{data-whatsapp}?text=…`.
@@ -359,10 +360,11 @@ O formulário de contato (`#embarque`) é um cartão de embarque em papel, no ce
 - **Rota:** MAO, o avião vermelho e o destino em plaquetas. O destino segue o serviço escolhido (`data-destino="JFK:Para Nova York"`): as plaquetas viram e a cidade troca num fade de 0.25s (200ms de espera). Passaporte e intercâmbio não têm um destino só: a cidade vira "Para o mundo" (`data-varios`) e o código gira por `data-mundo` a cada 2,8s, enquanto estiver na tela.
 - **Campos:** Passageiro, Cidade, Serviço, Situação; e os dados Portão WhatsApp, Embarque Agora, Análise Gratuita.
 - **Enviar:** monta a mensagem a partir de `data-modelo` ("Olá! Meu nome é {nome}, sou de {cidade} e quero ajuda com: {servico} ({situacao}).") e abre o WhatsApp; sem cidade, o trecho da cidade sai da frase.
+- **Prévia (`#previa`):** a mensagem exata que vai para o WhatsApp, montada enquanto a pessoa preenche. O botão de e-mail só aparece com `data-email` preenchido no `<form>`.
 - **Canhoto:** trecho, classe, código de barras com o feixe vermelho que passa uma vez (`lerCodigo`, 1.6s, 1.1s depois de o cartão entrar) e a MRZ no celular.
 
-### Provas e dúvidas como conversa
-- **Provas:** falas douradas (`.fala`, `--t-fala`) em fio, uma delas com a foto do Teatro Amazonas dentro do balão; o número de seguidores conta de 0 até 55,7 mil em 1400ms (ease-out cúbico), uma vez.
+### Etapas e dúvidas como conversa
+- **Etapas (`.como`):** papel para "Você", dourado para "A gente", na mesma ordem em todas.
 - **Dúvidas:** a pergunta é o balão de papel do cliente, à direita, com o tique que fica "visto" quando aberta; a resposta é o balão dourado da Amazon Visto, à esquerda. Uma aberta por vez; a primeira começa aberta. Sem JS, todas aparecem.
 
 ### Botão flutuante
@@ -385,13 +387,13 @@ Curvas: `--ease-out` (pressão, chegadas, trocas), `--ease-expo` (entradas ao ro
 | Fotos que carregam | `img[loading="lazy"]` | fade de 0.5s |
 | Vídeo da janela | `video[muted]` | toca só enquanto está na tela |
 
-**Com "reduzir movimento":** nada fica escondido à espera de animação (entradas, obturador e carimbo só se escondem dentro de `prefers-reduced-motion: no-preference` e com `.js`). O JS escreve as plaquetas sem virar, não gira códigos, publica a resposta da conversa na hora (sem "digitando"), troca a cidade sem fade, não conta o número, não toca o vídeo (fica o pôster) e não liga o fade das fotos. O CSS zera as durações (0.001ms) e a rolagem suave.
+**Com "reduzir movimento":** nada fica escondido à espera de animação (entradas, obturador e carimbo só se escondem dentro de `prefers-reduced-motion: no-preference` e com `.js`). O JS escreve as plaquetas sem virar, não gira códigos, publica a resposta da conversa na hora (sem "digitando"), troca a cidade sem fade, não toca o vídeo (fica o pôster) e não liga o fade das fotos. O CSS zera as durações (0.001ms) e a rolagem suave.
 
 ### Bilíngue
-`es.html` é gerado do `index.html` por `node scripts/gerar-es.mjs`: troca o `lang`, o link de idioma (`.barra__idioma` e o link do rodapé), todos os textos por pares [português, espanhol] (incluindo os `data-*` da presença, `data-modelo`, `data-varios` e `data-mensagem`) e manda todo WhatsApp para o número do Peru (+51 939 125 188). O script avisa as traduções que não acharam texto e as sobras em português. Texto novo no `index.html` precisa do par no script; o `es.html` nunca se edita à mão. A data do painel e o contador usam o `lang` da página.
+`es.html` é gerado do `index.html` por `node scripts/gerar-es.mjs`: troca o `lang`, o link de idioma (`.barra__idioma` e o link do rodapé), todos os textos por pares [português, espanhol] (incluindo os `data-*` da presença, `data-modelo`, `data-varios` e `data-mensagem`) e manda todo WhatsApp para o número do Peru (+51 939 125 188). O script avisa as traduções que não acharam texto e as sobras em português. Texto novo no `index.html` precisa do par no script; o `es.html` nunca se edita à mão. A data do painel usa o `lang` da página.
 
 ### Pendências (TROCAR)
-Marcadas com comentários `TROCAR` ou `TROCAR/REVISAR` no `index.html`, e com `hidden` enquanto não houver dado: URL real em `og:url`; horário real de atendimento (presença da conversa, cartão de visita, rodapé); respostas do roteiro da conversa; o que a empresa faz em cada etapa do caminho; itens específicos de cada serviço (`<li hidden>`); preço "a partir de" (`.ficha__preco[hidden]`); política da taxa consular e as respostas das dúvidas; CNPJ (`.verso__cnpj`) e link do Reclame Aqui (`.verso__reclame`). Ao preencher, tira-se o `hidden` e o par em espanhol entra no `gerar-es.mjs`.
+Marcadas com comentários `TROCAR` ou `TROCAR/REVISAR` no `index.html`, e com `hidden` enquanto não houver dado: URL real em `og:url`; horário real de atendimento (presença da conversa, cartão de visita, rodapé); respostas do roteiro da conversa; o que a empresa faz em cada etapa do caminho; itens específicos de cada serviço (`<li hidden>`); preço "a partir de" (`.ficha__preco[hidden]`); política da taxa consular e as respostas das dúvidas; nomes da equipe; quem deu os prêmios; e-mail (`data-email`); CNPJ (`.verso__cnpj`) e link do Reclame Aqui (`.verso__reclame`). Ao preencher, tira-se o `hidden` e o par em espanhol entra no `gerar-es.mjs`.
 
 ## Do's and Don'ts
 
@@ -402,7 +404,7 @@ Marcadas com comentários `TROCAR` ou `TROCAR/REVISAR` no `index.html`, e com `h
 - **Do** dar aos documentos o que um documento real tem: listra do correio aéreo, MRZ, carimbo, guilhoche entre 5% e 10% de opacidade.
 - **Do** ligar as peças vivas a dado real (hora de Manaus, hora local, serviço escolhido) e dar a cada uma uma versão parada para "reduzir movimento".
 - **Do** manter hover só com mouse (`hover: hover` e `pointer: fine`) e pressão em escala em todo elemento que se toca.
-- **Do** rodar `node scripts/gerar-es.mjs` depois de qualquer mudança no `index.html`.
+- **Do** rodar `node scripts/publicar.mjs` depois de qualquer mudança no HTML, no CSS ou no JS.
 
 ### Don't:
 - **Don't** usar gradiente, sombra em peça parada ou fio fino; a única sombra é a do `.flutuante`.
@@ -411,4 +413,4 @@ Marcadas com comentários `TROCAR` ou `TROCAR/REVISAR` no `index.html`, e com `h
 - **Don't** criar um tamanho de texto fora dos seis `--t-*`, nem usar `--fonte-mrz` fora da zona de leitura.
 - **Don't** arredondar documento com raio de balão, nem dar canto de papel a um balão.
 - **Don't** esconder conteúdo sem JS: só se esconde para entrar quando há `.js` e `no-preference`.
-- **Don't** inventar depoimento, taxa de aprovação ou preço; o que falta fica em `TROCAR`, com `hidden`.
+- **Don't** inventar depoimento, "online agora", taxa de aprovação ou preço; o que falta fica em `TROCAR`, com `hidden`.

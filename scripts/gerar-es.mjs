@@ -88,12 +88,6 @@ const ESTRUTURA = [
   [`aria-label="Escolha o seu caso"`, `aria-label="Elige tu caso"`],
   [`<nav aria-label="Serviços">`, `<nav aria-label="Servicios">`],
   [`<nav aria-label="A empresa">`, `<nav aria-label="La empresa">`],
-  // A presença no topo da conversa, com a abreviação do próprio WhatsApp em espanhol ("últ. vez").
-  [`data-online="online agora"`, `data-online="en línea ahora"`],
-  [`data-visto="visto por último {dia} às 18:00"`, `data-visto="últ. vez {dia} a las 18:00"`],
-  [`data-hoje="hoje"`, `data-hoje="hoy"`],
-  [`data-ontem="ontem"`, `data-ontem="ayer"`],
-  [`data-sexta="sexta"`, `data-sexta="el viernes"`],
   [`<strong>R$ TROCAR</strong>`, `<strong>TROCAR</strong>`],
 ];
 
@@ -103,23 +97,83 @@ const ESTRUTURA = [
 // CONTÊM trechos menores da lista vêm antes deles.
 // --------------------------------------------------------------------------
 const TEXTOS = [
+  // Textos da revisão de confiança (vêm antes: contêm trechos menores).
+  ["Amazon Visto | Assessoria de visto americano em Manaus", "Amazon Visto | Asesoría de visa americana en Manaus y en línea"],
+  ["Assessoria de visto americano, canadense e de outros países, passaporte e intercâmbio. Sala no Centro de Manaus e atendimento online. Primeira análise gratuita.", "Asesoría de visa americana, canadiense y de otros países, pasaporte e intercambio. Oficina en el Centro de Manaus y atención en línea en español. Primer análisis gratuito."],
+  ["Amazon Visto | Assessoria de vistos em Manaus", "Amazon Visto | Asesoría de visas en Manaus y en línea"],
+  ["Do formulário à entrevista, a gente cuida do seu visto. Primeira análise gratuita, pelo WhatsApp.", "Del formulario a la entrevista, nos encargamos de tu visa. Primer análisis gratuito, por WhatsApp."],
+  ["Assessoria de vistos, passaporte e intercâmbio. Empresa do Ano 2025 e Empresa Destaque 2026, com sala no Centro de Manaus e atendimento online para todo o país.", "Asesoría de visas, pasaporte e intercambio. Empresa del Año 2025 y Empresa Destacada 2026, con oficina en el Centro de Manaus y atención en línea para Brasil y América Latina."],
+  ["<a href=\"#como-funciona\">Como funciona</a>", "<a href=\"#como-funciona\">Cómo funciona</a>"],
+  ["Do formulário à entrevista, a gente cuida do seu visto", "Del formulario a la entrevista, nos encargamos de tu visa"],
+  ["Assessoria de visto americano, canadense e de outros países, passaporte e intercâmbio, em Manaus e online para todo o Brasil.", "Asesoría de visa americana, canadiense y de otros países, pasaporte e intercambio, en Manaus y en línea para toda América Latina."],
+  ["<dt>Primeira análise</dt><dd>Gratuita</dd>", "<dt>Primer análisis</dt><dd>Gratuito</dd>"],
+  ["<dd>Sala no Centro de Manaus</dd>", "<dd>En línea y en Manaus</dd>"],
+  ["data-aberto=\"Em horário de atendimento\"", "data-aberto=\"En horario de atención\""],
+  ["Uma empresa de Manaus, com sala no Centro", "Una empresa de Manaus, con oficina en el Centro"],
+  ["A Amazon Visto cuida de visto, passaporte e intercâmbio para quem quer viajar, estudar ou trabalhar fora. Você pode sentar com a gente na Rua Costa Azevedo ou resolver tudo online, de onde estiver.", "Amazon Visto se encarga de visas, pasaporte e intercambio para quien quiere viajar, estudiar o trabajar en el exterior. Puedes sentarte con nosotros en la Rua Costa Azevedo o resolver todo en línea, desde donde estés."],
+  ["Com quem você fala", "Con quién hablas"],
+  ["Com a nossa equipe, no mesmo WhatsApp, do primeiro contato ao passaporte de volta. Em português ou español.", "Con nuestro equipo, en el mismo WhatsApp, del primer contacto al pasaporte de vuelta. En español o portugués."],
+  ["<li>TROCAR: nome e função</li>", "<li>TROCAR: nombre y cargo</li>"],
+  ["Já ajudamos milhares de clientes, e mais de <strong>55 mil pessoas</strong> acompanham a gente no <a", "Ya ayudamos a miles de clientes, y más de <strong>55 mil personas</strong> nos siguen en <a"],
+  ["A sala da Amazon Visto: mesa de atendimento e janela para o Centro de Manaus e o Rio Negro", "La oficina de Amazon Visto: mesa de atención y ventana al Centro de Manaus y al Río Negro"],
+  ["A nossa sala no Centro, com o Rio Negro na janela.", "Nuestra oficina en el Centro, con el Río Negro en la ventana."],
+  ["Escolha o destino e veja o que está incluso, e também quando você nem precisa de visto.", "Elige el destino y mira qué incluye, y también cuándo ni siquiera necesitas visa."],
+  ["A Estátua da Liberdade, em Nova York, ao anoitecer", "La Estatua de la Libertad, en Nueva York, al anochecer"],
+  ["<strong>Já tem visto americano válido, ou teve visto canadense nos últimos 10 anos?</strong> Indo de avião, a autorização eletrônica (eTA) pode bastar. A gente confere antes.", "<strong>¿Tienes visa americana vigente, o tuviste visa canadiense en los últimos 10 años?</strong> Según tu nacionalidad, viajando en avión puede bastar la autorización electrónica (eTA). Lo revisamos antes."],
+  ["<strong>Vai ficar até 30 dias?</strong> Com passaporte brasileiro, você não precisa de visto para turismo, negócios ou visita à família. A regra vale até 31 de dezembro de 2028.", "<strong>¿Te quedas hasta 30 días?</strong> Con pasaporte brasileño no necesitas visa para turismo, negocios o visita familiar. La regla vale hasta el 31 de diciembre de 2028. Con otro pasaporte, lo revisamos contigo."],
+  ["<strong>Vai a passeio?</strong> Brasileiro entra no Peru sem visto, com passaporte ou RG em bom estado. O visto é para outros casos, e a gente diz qual é o seu.", "<strong>¿Vas de paseo?</strong> Los brasileños entran a Perú sin visa, con pasaporte o documento de identidad en buen estado. La visa es para otros casos, y te decimos cuál es el tuyo."],
+  ["Para quem vai ficar mais de 30 dias na China, a turismo ou a negócios.", "Para quien va a quedarse más de 30 días en China, por turismo o negocios."],
+  ["Visto chinês: mais de 30 dias", "Visa china: más de 30 días"],
+  ["Para quem precisa de visto para entrar no Peru, com atendimento em português e español.", "Para quien necesita visa para entrar a Perú, con atención en portugués y español."],
+  ["Emissão e renovação: a gente agenda na Polícia Federal e diz o que levar no dia.", "Emisión y renovación: agendamos en la Policía Federal y te decimos qué llevar ese día."],
+  ["class=\"entrada\">Como funciona</h2>", "class=\"entrada\">Cómo funciona</h2>"],
+  ["São quatro etapas. Em todas, você sabe qual é a sua parte e qual é a nossa.", "Son cuatro etapas. En todas sabes cuál es tu parte y cuál es la nuestra."],
+  ["Conte o seu caso", "Cuéntanos tu caso"],
+  ["Junte os documentos", "Reúne los documentos"],
+  ["Vá à biometria e à entrevista", "Ve a la biometría y a la entrevista"],
+  ["Receba a resposta", "Recibe la respuesta"],
+  ["<span>Você</span> diz para onde quer ir, quando e se já teve visto.", "<span>Tú</span> nos dices a dónde quieres ir, cuándo y si ya tuviste visa."],
+  ["<span>A gente</span> analisa o caso de graça e diz qual visto serve, ou se você nem precisa de um.", "<span>Nosotros</span> analizamos el caso gratis y te decimos qué visa te sirve, o si ni siquiera la necesitas."],
+  ["<span>Você</span> separa o que está na lista, no seu tempo.", "<span>Tú</span> juntas lo que está en la lista, a tu ritmo."],
+  ["<span>A gente</span> monta a lista do seu caso e preenche o formulário com você.", "<span>Nosotros</span> armamos la lista de tu caso y llenamos el formulario contigo."],
+  ["<span>Você</span> comparece no dia, quando o consulado pede.", "<span>Tú</span> asistes ese día, cuando el consulado lo pide."],
+  ["<span>A gente</span> cuida dos agendamentos e prepara você antes de ir.", "<span>Nosotros</span> agendamos las citas y te preparamos antes de ir."],
+  ["<span>Você</span> espera a decisão, que é sempre do consulado.", "<span>Tú</span> esperas la decisión, que es siempre del consulado."],
+  ["<span>A gente</span> acompanha o pedido e avisa cada novidade pelo WhatsApp.", "<span>Nosotros</span> seguimos la solicitud y te avisamos cada novedad por WhatsApp."],
+  ["Começar pela análise gratuita", "Empezar por el análisis gratuito"],
+  ["O consulado é longe.<br />A gente é daqui.", "El consulado queda lejos.<br />Nosotros, cerca."],
+  ["Manaus não faz entrevista de visto americano. Para quem mora aqui, é passagem, hotel e dia de trabalho, e um erro no formulário pode custar outra viagem. Por isso o preparo acontece antes, aqui perto.", "En Manaus no hay entrevistas de visa americana. Para quien vive aquí son pasajes, hotel y días de trabajo, y un error en el formulario puede costar otro viaje. Por eso la preparación se hace antes, aquí cerca."],
+  ["Sem sair de Manaus", "Sin salir de Manaus"],
+  ["Formulário DS-&#8288;160 preenchido com você", "Formulario DS-&#8288;160 llenado contigo"],
+  ["Documentos conferidos", "Documentos revisados"],
+  ["Taxa explicada e datas agendadas", "Tasa explicada y citas agendadas"],
+  ["Preparo para a entrevista", "Preparación para la entrevista"],
+  ["Só o que exige viagem", "Solo lo que exige viaje"],
+  ["Fotos e digitais no CASV</li>", "Fotos y huellas en el CASV</li>"],
+  ["Entrevista com o cônsul", "Entrevista con el cónsul"],
+  ["Mapa do Brasil com as rotas de Manaus para Brasília, São Paulo, Rio de Janeiro, Recife e Porto Alegre", "Mapa de Brasil con las rutas de Manaus a Brasilia, São Paulo, Río de Janeiro, Recife y Porto Alegre"],
+  [">Brasília</text>", ">Brasilia</text>"],
+  [">Rio de Janeiro</text>", ">Río de Janeiro</text>"],
+  ["As cinco cidades com entrevista de visto americano no Brasil. Em Brasília, a gente também atende.", "Las cinco ciudades con entrevista de visa americana en Brasil. En Brasilia también atendemos."],
+  [">Dúvidas frequentes</h2>", ">Preguntas frecuentes</h2>"],
+  ["Vocês são o consulado?", "¿Ustedes son el consulado?"],
+  ["Não. Somos uma empresa privada de assessoria, sem ligação com governos, consulados ou embaixadas. Você também pode fazer o pedido sozinho, pelos sites oficiais. A gente cuida disso com você para evitar erro e retrabalho.", "No. Somos una empresa privada de asesoría, sin vínculo con gobiernos, consulados o embajadas. También puedes hacer la solicitud por tu cuenta, en los sitios oficiales. Nosotros te acompañamos para evitar errores y repeticiones."],
+  ["Preciso viajar para fazer a entrevista?", "¿Tengo que viajar para hacer la entrevista?"],
+  ["Para o visto americano, quase sempre sim: as entrevistas são em Brasília, São Paulo, Rio de Janeiro, Recife e Porto Alegre. Alguns casos de renovação podem dispensar a entrevista, e a gente confere se é o seu.", "Si vives en Brasil y buscas la visa americana, casi siempre sí: las entrevistas son en Brasilia, São Paulo, Río de Janeiro, Recife y Porto Alegre. Algunas renovaciones pueden no exigir entrevista, y revisamos si es tu caso."],
+  ["Onde a gente atende", "Dónde atendemos"],
+  ["Também em Brasília-DF e online para todo o Brasil. Em español, para toda a América Latina.", "También en Brasilia-DF y en línea para todo Brasil. En español, para toda América Latina."],
+  ["Fale com a gente", "Habla con nosotros"],
+  ["Preencha o cartão e a mensagem sai pronta no WhatsApp. A primeira análise é gratuita.", "Llena la tarjeta y el mensaje sale listo en WhatsApp. El primer análisis es gratuito."],
+  ["data-assunto=\"Contato pelo site\"", "data-assunto=\"Contacto desde el sitio\""],
+  ["<span>Sua mensagem</span>", "<span>Tu mensaje</span>"],
+  ["Prefiro enviar por e-mail", "Prefiero enviarlo por correo"],
+  ["<span>Endereço</span>", "<span>Dirección</span>"],
+  ["<a href=\"privacidade.html\">Privacidade</a>", "<a href=\"privacidade.html\">Privacidad</a>"],
+  ["A Amazon Visto é uma empresa privada de assessoria, sem ligação com governos, consulados ou embaixadas. A decisão do visto é sempre do consulado, e as taxas do governo são pagas à parte.", "Amazon Visto es una empresa privada de asesoría, sin vínculo con gobiernos, consulados o embajadas. La decisión de la visa es siempre del consulado, y las tasas del gobierno se pagan aparte."],
+
   // <head>
-  ["Amazon Visto | Visto Americano, Canadense, Chinês e Passaporte", "Amazon Visto | Visa Americana, Canadiense, China y Pasaporte"],
-  [
-    "Assessoria completa em vistos (Americano, Canadense, Chinês, Peruano), passaporte brasileiro e intercâmbio. Atendimento presencial em Manaus-AM e Brasília-DF, e 100% online para todo o Brasil. Parcele em até 10x sem juros.",
-    "Asesoría completa en visas (americana, canadiense, china, peruana), pasaporte brasileño e intercambio. Atención presencial en Manaus-AM y Brasilia-DF, y 100% en línea para Brasil y América Latina. Hasta 10 cuotas sin intereses.",
-  ],
-  ["Amazon Visto | Turismo, Estudo e Trabalho", "Amazon Visto | Turismo, Estudio y Trabajo"],
-  [
-    "Visto Americano, Canadense, Chinês, Peruano e Passaporte, sem sair de casa, parcelado em até 10x. Líder de mercado no Norte.",
-    "Visa americana, canadiense, china, peruana y pasaporte, sin salir de casa y en hasta 10 cuotas. Líder del mercado en el Norte de Brasil.",
-  ],
 
   // O recado do cartão-postal (contém frases menores da lista: vem antes).
-  [
-    "Assessoria completa em vistos, passaporte e intercâmbio. Líder de mercado no Norte do Brasil, Empresa do Ano 2025 e Empresa Destaque 2026, com atendimento 100% online para todo o país.",
-    "Asesoría completa en visas, pasaporte e intercambio. Líder en el Norte de Brasil, Empresa del Año 2025 y Empresa Destacada 2026, con atención 100% en línea para Brasil y América Latina.",
-  ],
 
   // Barra
   ["Pular para o conteúdo", "Saltar al contenido"],
@@ -130,17 +184,11 @@ const TEXTOS = [
   [">Menu</button>", ">Menú</button>"],
 
   // Capa e conversa
-  ["Seu visto, visto por nós", "Tu visa, vista por nosotros"],
-  [
-    "Assessoria de visto americano, canadense, chinês e peruano, passaporte e intercâmbio. Em Manaus, Brasília ou 100% online, em até 10x sem juros.",
-    "Asesoría de visa americana, canadiense, china y peruana, pasaporte e intercambio. En Manaus, Brasilia o 100% en línea, en hasta 10 cuotas sin intereses.",
-  ],
   ["Conversar no WhatsApp", "Conversar por WhatsApp"],
   ["Avião na pista do aeroporto ao entardecer", "Avión en la pista del aeropuerto al atardecer"],
   ["SEU VISTO · VISTO POR NÓS ·", "TU VISA · VISTA POR NOSOTROS ·"],
   ["VISTOS&lt;PASSAPORTE&lt;INTERCAMBIO&lt;&lt;10X&lt;SEM&lt;JUROS", "VISAS&lt;PASAPORTE&lt;INTERCAMBIO&lt;&lt;10&lt;CUOTAS&lt;&lt;&lt;"],
-  ["Empresa do Ano 2025 · Empresa Destaque 2026", "Empresa del Año 2025 · Empresa Destacada 2026"],
-  ["Atendimento de segunda a sexta, das 9h às 18h", "Atención de lunes a viernes, de 9 a 18 h"],
+  ["Seg. a sex., das 9h às 18h", "Lun. a vie., de 9 a 18 h"],
   [
     "Olá! Qual visto você quer tirar? A primeira análise é por nossa conta.",
     "¡Hola! ¿Qué visa quieres tramitar? El primer análisis corre por nuestra cuenta.",
@@ -202,31 +250,19 @@ const TEXTOS = [
   ["V&lt;PERVISTO&lt;PERUANO&lt;&lt;ENTRADA", "V&lt;PERVISA&lt;PERUANA&lt;&lt;ENTRADA"],
   ["P&lt;BRAPASSAPORTE&lt;BRASILEIRO&lt;&lt;EMISSAO", "P&lt;BRAPASAPORTE&lt;BRASILENO&lt;&lt;EMISION"],
   ["V&lt;&lt;&lt;&lt;INTERCAMBIO&lt;&lt;ESTUDO&lt;TRABALHO", "V&lt;&lt;&lt;&lt;INTERCAMBIO&lt;&lt;ESTUDIO&lt;TRABAJO"],
-  [
-    "Seis serviços e um jeito só de fazer: análise gratuita, documentos sob medida e acompanhamento até o passaporte voltar.",
-    "Seis servicios y una sola forma de hacerlo: análisis gratuito, documentos a medida y acompañamiento hasta que el pasaporte vuelva.",
-  ],
   ["Visto americano: primeiro e renovação", "Visa americana: primera y renovación"],
   ["Visto canadense de visitante (TRV)", "Visa canadiense de visitante (TRV)"],
-  ["Visto chinês: turismo e negócios", "Visa china: turismo y negocios"],
   ["Visto peruano: em português ou español", "Visa peruana: en portugués o español"],
   ["Brasileiro: emissão e renovação", "Brasileño: emisión y renovación"],
   [`<span class="destino__nome">Peru</span>`, `<span class="destino__nome">Perú</span>`],
   ["Estudo e trabalho fora do Brasil", "Estudio y trabajo fuera de Brasil"],
-  ["Passaporte e cartão de embarque sobre a mesa", "Pasaporte y tarjeta de embarque sobre la mesa"],
   ["Toronto ao entardecer, com a CN Tower", "Toronto al atardecer, con la CN Tower"],
   ["A Grande Muralha da China entre montanhas", "La Gran Muralla China entre montañas"],
   ["Machu Picchu, no Peru, entre as montanhas", "Machu Picchu, en Perú, entre las montañas"],
   ["O Rio de Janeiro visto do alto, com as montanhas ao fundo", "Río de Janeiro visto desde lo alto, con las montañas al fondo"],
   ["Estudantes numa sala de aula", "Estudiantes en un aula"],
-  ["Novo visto ou renovação, para turismo ou negócios, sem sair de casa.", "Visa nueva o renovación, para turismo o negocios, sin salir de casa."],
+  ["Novo visto ou renovação, para turismo ou negócios, preparado com você do começo ao fim.", "Visa nueva o renovación, para turismo o negocios, preparada contigo de principio a fin."],
   ["Visto de turista para o Canadá, com assessoria completa do início ao fim.", "Visa de turista para Canadá, con asesoría completa de principio a fin."],
-  ["Turismo e negócios na China, com parcelamento em até 10x sem juros.", "Turismo y negocios en China, en hasta 10 cuotas sin intereses."],
-  [
-    "Assessoria para o visto de entrada no Peru, com atendimento em português e español.",
-    "Asesoría para la visa de entrada a Perú, con atención en portugués y español.",
-  ],
-  ["Emissão e renovação pelo WhatsApp: zero burocracia, rapidez e comodidade.", "Emisión y renovación por WhatsApp: cero burocracia, rapidez y comodidad."],
   ["Orientação completa para quem quer estudar ou trabalhar fora do Brasil.", "Orientación completa para quien quiere estudiar o trabajar fuera de Brasil."],
   ["<dt>Modalidade</dt>", "<dt>Modalidad</dt>"],
   ["<dt>Atendimento</dt>", "<dt>Atención</dt>"],
@@ -266,37 +302,14 @@ const TEXTOS = [
   [">Passaporte brasileiro<", ">Pasaporte brasileño<"],
 
   // Provas (a Amazon Visto conta)
-  ["Por que confiar", "Por qué confiar"],
   [
     "Fomos <strong>Empresa do Ano em 2025</strong> e <strong>Empresa Destaque em 2026</strong>.",
     "Fuimos <strong>Empresa del Año en 2025</strong> y <strong>Empresa Destacada en 2026</strong>.",
   ],
-  ["O Teatro Amazonas, no Centro de Manaus", "El Teatro Amazonas, en el Centro de Manaus"],
-  ["Daqui do Centro de Manaus, atendemos o Brasil inteiro.", "Desde el Centro de Manaus atendemos a todo Brasil y a América Latina."],
-  [
-    "Já ajudamos milhares de clientes, e <strong><span data-contar>55,7 mil</span> pessoas</strong> acompanham a gente no Instagram.",
-    "Ya ayudamos a miles de clientes, y <strong><span data-contar>55,7 mil</span> personas</strong> nos siguen en Instagram.",
-  ],
-  ["Atendemos em Manaus, em Brasília e 100% online, em português ou español.", "Atendemos en Manaus, en Brasilia y 100% en línea, en portugués o español."],
-  ["E você parcela em até <strong>10x sem juros</strong> no cartão.", "Y pagas en hasta <strong>10 cuotas sin intereses</strong> con tarjeta."],
 
   // Sobre
-  ["Líder de mercado no Norte do Brasil", "Líder en el Norte de Brasil"],
-  ["A sala da Amazon Visto no Centro de Manaus", "La oficina de Amazon Visto en el Centro de Manaus"],
-  ["Milhares de clientes", "Miles de clientes"],
-  [
-    "Já ajudamos milhares de clientes a estudar, trabalhar ou conhecer o mundo, com total segurança dos seus dados.",
-    "Ya ayudamos a miles de clientes a estudiar, trabajar o conocer el mundo, con total seguridad de tus datos.",
-  ],
-  ["Tudo pela conversa", "Todo por la conversación"],
-  [
-    "Do primeiro contato ao passaporte de volta, você fala com a gente pelo WhatsApp. Entrevista e biometria, quando o consulado pede, são feitas por você, no posto consular.",
-    "Del primer contacto al pasaporte de vuelta, hablas con nosotros por WhatsApp. La entrevista y la biometría, cuando el consulado las pide, las haces tú, en la oficina consular.",
-  ],
-  ["Falar com a equipe", "Hablar con el equipo"],
 
   // Dúvidas
-  [">Dúvidas</h2>", ">Preguntas</h2>"],
   ["Vocês garantem a aprovação do visto?", "¿Garantizan la aprobación de la visa?"],
   [
     "Não, e desconfie de quem garante. A decisão é sempre do consulado ou da embaixada de cada país. O nosso trabalho é montar a documentação certa para o seu caso e acompanhar cada etapa do processo, para você chegar preparado.",
@@ -331,8 +344,6 @@ const TEXTOS = [
 
   // Visite a gente (cartão de visita)
   ["Manaus vista do alto, com a Ponte Rio Negro ao fundo", "Manaus vista desde lo alto, con el Puente Río Negro al fondo"],
-  ["Visite a gente", "Visítanos"],
-  ["Também em Brasília-DF e 100% online.", "También en Brasilia-DF y 100% en línea."],
   ["<dt>Segunda a sexta</dt>", "<dt>Lunes a viernes</dt>"],
   ["<dd>9h às 18h</dd>", "<dd>9 a 18 h</dd>"],
   ["</a> em português</li>", "</a> en portugués</li>"],
@@ -398,7 +409,6 @@ const TEXTOS = [
   ["Todos os direitos reservados.", "Todos los derechos reservados."],
   ["Desenvolvido por", "Desarrollado por"],
   ["Fotos e vídeo:", "Fotos y video:"],
-  [">passaporte e cartão de embarque</a>", ">pasaporte y tarjeta de embarque</a>"],
   [">nuvens pela janela do avião</a>", ">nubes desde la ventana del avión</a>"],
   ["Fonte Chillax, da Indian Type Foundry, via Fontshare.", "Fuente Chillax, de Indian Type Foundry, vía Fontshare."],
   ["Voltar ao início", "Volver al inicio"],
@@ -450,6 +460,7 @@ const visivel = h
   .replace(/<script[\s\S]*?<\/script>/g, "")
   .replace(/<svg[\s\S]*?<\/svg>/g, "")
   .replace(/<a [^>]*lang="pt-BR"[^>]*>[\s\S]*?<\/a>/g, "") // links para o português, de propósito
+  .replace(/São Paulo/g, "") // nome próprio, igual em espanhol
   .replace(/<[^>]+>/g, "\n");
 const suspeitos = visivel
   .split("\n")

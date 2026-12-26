@@ -25,10 +25,14 @@ que a assessoria faz por ele e começa a conversa.
 
 ## Positioning
 
-Líder de mercado no Norte do Brasil, com atendimento presencial em Manaus
+Assessoria de Manaus, com atendimento presencial em Manaus
 (Rua Costa Azevedo, 9, sala 901, Centro) e em Brasília, e 100% online para o
 país inteiro e para a América Latina em espanhol. Reconhecida como Empresa do
 Ano 2025 e Empresa Destaque 2026. Parcelamento em até 10x sem juros no cartão.
+
+Diferencial que o site conta: Manaus não faz entrevista de visto americano;
+quem mora na cidade viaja para isso, e o preparo é feito antes, por gente daqui.
+"Líder de mercado" saiu do site: só volta com uma fonte que comprove.
 
 ## Operating Context
 
@@ -47,14 +51,14 @@ Ano 2025 e Empresa Destaque 2026. Parcelamento em até 10x sem juros no cartão.
 - Versão em espanhol (`es.html`) gerada do `index.html` por
   `scripts/gerar-es.mjs`; todo texto novo precisa do par de tradução lá.
 - Pendentes, com `hidden` até a empresa informar: preços por serviço, itens
-  específicos de cada serviço, CNPJ, link do Reclame Aqui e o horário real de
-  atendimento (hoje: segunda a sexta, 9h às 18h, hora de Manaus).
+  específicos de cada serviço, nomes da equipe, e-mail, CNPJ e link do Reclame
+  Aqui. A confirmar: o horário de atendimento (hoje: segunda a sexta, 9h às 18h, hora de Manaus).
 - A confirmar com a empresa: modalidades citadas nas fichas (B1/B2, TRV, L/M).
 
 ## Brand Commitments
 
 - Nome: Amazon Visto (`translate="no"`). Logo: o escudo com as bandeiras dos
-  EUA e do Canadá (`images/logo.webp`).
+  EUA e do Canadá (`images/logo.svg`, redesenhado em vetor sem mudar o desenho).
 - Cores (decisão do usuário): azul-meia-noite, azul-marinho, vermelho, dourado
   e papel; as variações de tom e proporção ficam livres.
 - Voz: direta e acolhedora, em português do dia a dia, sem jargão de
@@ -70,9 +74,11 @@ Ano 2025 e Empresa Destaque 2026. Parcelamento em até 10x sem juros no cartão.
   avião (`images/banner.webp`) e as fotos dos serviços
   (`images/produto-1.webp` a `produto-12.webp`).
 - Fotos de coleções abertas, com crédito no rodapé: `assets/` (Teatro
-  Amazonas, Ponte Rio Negro, carimbo de passaporte, passaporte e cartão de
-  embarque, vídeo das nuvens), fontes em `assets/credits.json`.
-- Ausentes, e que não se inventam: depoimentos, taxa de aprovação, anos de
+  Amazonas, Ponte Rio Negro, vídeo das nuvens), fontes em `assets/credits.json`.
+- Regras de entrada que mudam (conferir de tempos em tempos): China sem visto
+  para brasileiros até 30 dias, até 31/12/2028; Peru sem visto a turismo; Canadá
+  com eTA para quem já teve visto canadense ou tem visto americano válido.
+- Ausentes, e que não se inventam: nomes da equipe, quem entregou os prêmios, depoimentos, taxa de aprovação, anos de
   mercado, número exato de clientes, preços, logos de parceiros.
 
 ## Product Principles

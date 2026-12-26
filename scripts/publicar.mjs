@@ -1,7 +1,7 @@
 // Deixa o site pronto para publicar, num comando só:
 //   node scripts/publicar.mjs
 //
-// 1. A versão do CSS e do JS (o "?v=" no index.html e no 404.html) passa a
+// 1. A versão do CSS e do JS (o "?v=" no index.html, 404.html e privacidade.html) passa a
 //    ser um resumo do conteúdo de cada arquivo: muda sozinha quando o
 //    arquivo muda, e só então. O GitHub Pages guarda os arquivos em cache;
 //    sem a versão nova, quem já visitou veria o CSS antigo com o HTML novo.
@@ -23,7 +23,7 @@ const resumo = (arquivo) =>
   createHash("sha256").update(ler(arquivo).toString("utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 10);
 
 const versoes = { "css/style.css": resumo("css/style.css"), "js/main.js": resumo("js/main.js") };
-for (const pagina of ["index.html", "404.html"]) {
+for (const pagina of ["index.html", "404.html", "privacidade.html"]) {
   const antes = ler(pagina).toString("utf8");
   let depois = antes;
   for (const [arquivo, versao] of Object.entries(versoes)) {

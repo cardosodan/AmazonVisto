@@ -25,12 +25,10 @@ QUALIDADE_AVIF = 50
 # mestre -> larguras das versões (nunca maiores que o próprio mestre)
 FOTOS = {
     "images/banner.webp": [640, 960, 1280, 1600, 1920],
-    "images/logo.webp": [128],
     "images/sobre.webp": [480, 900],
-    "assets/passport-boarding-pass.webp": [480, 800, 1024],
     "assets/teatro-amazonas-atualmente-01.jpg": [480, 960],
     "assets/ponte-rio-negro-manaus-brasil.jpg": [640, 960, 1280, 1600, 1920],
-    **{f"images/produto-{n}.webp": [480, 800] for n in range(2, 7)},
+    **{f"images/produto-{n}.webp": [480, 800] for n in range(1, 7)},
 }
 
 # fotos que ganham também AVIF (as mesmas larguras)

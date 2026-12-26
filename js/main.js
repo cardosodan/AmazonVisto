@@ -23,7 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
   ativarDuvidas();
   ativarJanela();
   ativarEmbarque();
-  ativarContadores();
   ativarObturador();
   ativarVideos();
   ativarBotaoFlutuante();
@@ -121,7 +120,7 @@ function girarCodigos(grupo, codigos) {
    leva o foco ao primeiro link. Aberto, o painel cobre a tela: o resto da
    página fica inerte (o Tab e o leitor de tela não passam por trás dele) e
    não rola. Fecha ao tocar num link, com Esc, ou quando a tela chega a
-   1024px, onde os links ficam na barra. Os rótulos vêm do HTML
+   1180px, onde os links ficam na barra. Os rótulos vêm do HTML
    (data-rotulo-* e data-texto-fechar), para a versão em espanhol não ficar
    em português.
    -------------------------------------------------------------------------- */
@@ -153,7 +152,7 @@ function ativarMenu() {
       botao.focus();
     }
   });
-  const largo = window.matchMedia("(min-width: 1024px)");
+  const largo = window.matchMedia("(min-width: 1180px)");
   if (largo.addEventListener) largo.addEventListener("change", (evento) => evento.matches && definir(false));
 }
 
@@ -201,9 +200,9 @@ function atualizarAnoDoRodape() {
 
 /* --------------------------------------------------------------------------
    4. A CONVERSA DA CAPA
-   - Presença: "online agora" no horário de atendimento (segunda a sexta,
-     9h às 18h, hora de Manaus); fora dele, "visto por último … às 18:00".
-     Os textos vêm dos data-* do HTML (a versão em espanhol traduz lá).
+   - Presença: no horário de atendimento (segunda a sexta, 9h às 18h, hora
+     de Manaus) diz isso; fora dele, mostra o horário. Não simula ninguém
+     "online". Os textos vêm dos data-* do HTML (o espanhol traduz lá).
    - As mensagens mostram a hora de Manaus.
    - Escolher um caso: a mensagem do visitante sai com o tique duplo, a Amazon Visto
      "digita", o tique duplo fica "visto" e chega a resposta daquele caso; o texto
@@ -227,16 +226,8 @@ function ativarConversa() {
   const atualizarPresenca = () => {
     if (!presenca) return;
     const agora = horaDeManaus();
-    const util = agora.dia >= 1 && agora.dia <= 5;
-    if (util && agora.hora >= 9 && agora.hora < 18) {
-      presenca.textContent = presenca.dataset.online;
-      return;
-    }
-    // Último dia de atendimento: hoje (depois das 18h), ontem ou sexta.
-    let dia = presenca.dataset.ontem;
-    if (util && agora.hora >= 18) dia = presenca.dataset.hoje;
-    else if (agora.dia === 0 || (agora.dia === 1 && agora.hora < 9)) dia = presenca.dataset.sexta;
-    presenca.textContent = presenca.dataset.visto.replace("{dia}", dia);
+    const aberto = agora.dia >= 1 && agora.dia <= 5 && agora.hora >= 9 && agora.hora < 18;
+    presenca.textContent = aberto ? presenca.dataset.aberto : presenca.dataset.fechado;
   };
 
   const carimbarHora = (el) => {
@@ -569,65 +560,44 @@ function ativarEmbarque() {
   };
   if (servico) servico.addEventListener("change", escolher);
 
-  cartao.addEventListener("submit", (evento) => {
-    evento.preventDefault();
+  const montar = () => {
     const valor = (nome) => (cartao.elements[nome] ? cartao.elements[nome].value.trim() : "");
     const cidadeDigitada = valor("cidade");
     let texto = cartao.dataset.modelo;
     if (!cidadeDigitada) texto = texto.replace(/,[^,{]*\{cidade\}/, "");
     // Com função no replace, um "$&" ou "$1" digitado no nome entra como
     // texto (com uma string, o replace leria como código de substituição).
-    texto = texto
-      .replace("{nome}", () => valor("nome"))
+    return texto
+      .replace("{nome}", () => valor("nome") || "…")
       .replace("{cidade}", () => cidadeDigitada)
       .replace("{servico}", () => valor("servico"))
       .replace("{situacao}", () => valor("situacao"));
-    abrirWhatsApp(cartao.dataset.whatsapp, texto);
-  });
-}
-
-/* --------------------------------------------------------------------------
-   9. CONTADOR (seguidores no Instagram)
-   Conta de 0 até o valor escrito no HTML, uma vez, quando entra na tela.
-   O texto no HTML já é o valor final, então sem JS aparece certo.
-   -------------------------------------------------------------------------- */
-function ativarContadores() {
-  const elementos = document.querySelectorAll("[data-contar]");
-  if (!elementos.length || prefereMenosMovimento() || !("IntersectionObserver" in window)) return;
-
-  const observador = new IntersectionObserver(
-    (entradas, obs) => {
-      entradas.forEach((entrada) => {
-        if (!entrada.isIntersecting) return;
-        contarAte(entrada.target);
-        obs.unobserve(entrada.target);
-      });
-    },
-    { threshold: 0.6 }
-  );
-  elementos.forEach((el) => observador.observe(el));
-}
-
-function contarAte(elemento) {
-  const texto = elemento.textContent.trim();
-  const numero = texto.match(/^([\d.,]+)/);
-  if (!numero) return;
-  const sufixo = texto.slice(numero[1].length);
-  const temDecimal = numero[1].includes(",");
-  const final = parseFloat(numero[1].replace(/\./g, "").replace(",", "."));
-  if (Number.isNaN(final)) return;
-
-  const formato = new Intl.NumberFormat(document.documentElement.lang || "pt-BR", {
-    minimumFractionDigits: temDecimal ? 1 : 0,
-    maximumFractionDigits: temDecimal ? 1 : 0,
-  });
-  const inicio = performance.now();
-  const passo = (agora) => {
-    const t = Math.min(1, (agora - inicio) / 1400);
-    elemento.textContent = formato.format(final * (1 - Math.pow(1 - t, 3))) + sufixo;
-    if (t < 1) requestAnimationFrame(passo);
   };
-  requestAnimationFrame(passo);
+
+  // A mensagem que vai sair fica à vista, e muda enquanto se preenche.
+  const previa = document.getElementById("previa");
+  const previaTexto = document.getElementById("previaTexto");
+  if (previa && previaTexto) {
+    const mostrar = () => (previaTexto.textContent = montar());
+    previa.hidden = false;
+    mostrar();
+    cartao.addEventListener("input", mostrar);
+  }
+
+  cartao.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    abrirWhatsApp(cartao.dataset.whatsapp, montar());
+  });
+
+  // O envio por e-mail só aparece quando o endereço está no HTML (data-email).
+  const porEmail = document.getElementById("enviarEmail");
+  if (porEmail && cartao.dataset.email) {
+    porEmail.hidden = false;
+    porEmail.addEventListener("click", () => {
+      if (!cartao.reportValidity()) return;
+      location.href = `mailto:${cartao.dataset.email}?subject=${encodeURIComponent(cartao.dataset.assunto)}&body=${encodeURIComponent(montar())}`;
+    });
+  }
 }
 
 /* --------------------------------------------------------------------------

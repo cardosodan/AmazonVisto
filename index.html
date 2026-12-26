@@ -8,10 +8,10 @@
   <script>document.documentElement.classList.add("js");</script>
 
   <!-- SEO -->
-  <title>Amazon Visto | Visto Americano, Canadense, Chinês e Passaporte</title>
+  <title>Amazon Visto | Assessoria de visto americano em Manaus</title>
   <meta
     name="description"
-    content="Assessoria completa em vistos (Americano, Canadense, Chinês, Peruano), passaporte brasileiro e intercâmbio. Atendimento presencial em Manaus-AM e Brasília-DF, e 100% online para todo o Brasil. Parcele em até 10x sem juros."
+    content="Assessoria de visto americano, canadense e de outros países, passaporte e intercâmbio. Sala no Centro de Manaus e atendimento online. Primeira análise gratuita."
   />
   <meta name="author" content="Amazon Visto" />
   <meta name="robots" content="index, follow" />
@@ -26,13 +26,13 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Amazon Visto | Turismo, Estudo e Trabalho" />
+  <meta property="og:title" content="Amazon Visto | Assessoria de vistos em Manaus" />
   <meta
     property="og:description"
-    content="Visto Americano, Canadense, Chinês, Peruano e Passaporte, sem sair de casa, parcelado em até 10x. Líder de mercado no Norte."
+    content="Do formulário à entrevista, a gente cuida do seu visto. Primeira análise gratuita, pelo WhatsApp."
   />
   <meta property="og:site_name" content="Amazon Visto" />
-  <meta property="og:image" content="https://cardosodan.github.io/AmazonVisto/images/og-image.jpg" />
+  <meta property="og:image" content="https://cardosodan.github.io/AmazonVisto/images/compartilhar.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://cardosodan.github.io/AmazonVisto/" />
@@ -40,14 +40,16 @@
   <meta property="og:locale:alternate" content="es_LA" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <!-- A foto da capa é a primeira coisa grande da página (o LCP): o
        navegador começa a baixar a AVIF dela antes de ler o resto do HTML.
        Mesmo srcset e sizes do <picture> da capa (senão baixa duas vezes). -->
   <link rel="preload" as="image" type="image/avif" imagesrcset="images/banner-640.avif 640w, images/banner-960.avif 960w, images/banner-1280.avif 1280w, images/banner-1600.avif 1600w, images/banner-1920.avif 1920w" imagesizes="(min-width: 1440px) 84vw, (min-width: 768px) 98vw, 150vw" fetchpriority="high" />
   <link rel="preload" href="fonts/chillax-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/chillax-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=b60369b1cb" />
+  <link rel="stylesheet" href="css/style.css?v=0a9c3797c8" />
 
   <!-- Dados para o Google (busca local e mapa), os mesmos da página.
        TROCAR: o horário, quando a empresa confirmar (o mesmo do "Visite a
@@ -58,8 +60,8 @@
     "@type": "TravelAgency",
     "name": "Amazon Visto",
     "url": "https://cardosodan.github.io/AmazonVisto/",
-    "logo": "https://cardosodan.github.io/AmazonVisto/images/logo.webp",
-    "image": "https://cardosodan.github.io/AmazonVisto/images/og-image.jpg",
+    "logo": "https://cardosodan.github.io/AmazonVisto/images/logo.svg",
+    "image": "https://cardosodan.github.io/AmazonVisto/images/compartilhar.jpg",
     "telephone": "+55 92 98126-5897",
     "address": {
       "@type": "PostalAddress",
@@ -188,12 +190,13 @@
        ========================================================================== -->
   <header class="barra" id="topo">
     <a class="barra__marca" href="#inicio">
-      <img src="images/logo-128.webp" alt="" width="36" height="36" />
+      <img src="images/logo.svg" alt="" width="36" height="36" />
       <span translate="no">Amazon Visto</span>
     </a>
     <nav class="barra__nav" id="navegacao" aria-label="Navegação principal">
-      <a href="#servicos">Serviços</a>
       <a href="#sobre">Quem somos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
       <a class="barra__idioma" href="es.html" hreflang="es" lang="es">Español</a>
@@ -230,11 +233,10 @@
           <path d="M2 11h21M41 11h21M2 29h21M41 29h21" />
         </svg>
         <div class="capa__texto">
-          <h1>Seu visto, visto por nós</h1>
+          <h1>Do formulário à entrevista, a gente cuida do seu visto</h1>
           <p class="capa__apoio">
-            Assessoria de visto americano, canadense, chinês e peruano,
-            passaporte e intercâmbio. Em Manaus, Brasília ou 100% online, em
-            até 10x sem juros.
+            Assessoria de visto americano, canadense e de outros países,
+            passaporte e intercâmbio, em Manaus e online para todo o Brasil.
           </p>
           <a
             class="botao botao--acao"
@@ -242,7 +244,11 @@
             target="_blank"
             rel="noopener"
           >Conversar no WhatsApp</a>
-          <p class="capa__selos">Empresa do Ano 2025 · Empresa Destaque 2026</p>
+          <dl class="capa__fatos">
+            <div><dt>Primeira análise</dt><dd>Gratuita</dd></div>
+            <div><dt>Atendimento</dt><dd>Sala no Centro de Manaus</dd></div>
+            <div><dt>Pagamento</dt><dd>Até 10x sem juros</dd></div>
+          </dl>
         </div>
         <div class="capa__pe" aria-hidden="true">
           <svg class="mrz capa__mrz" viewBox="0 0 600 44" preserveAspectRatio="none" focusable="false"><text x="0" y="16" textLength="600" lengthAdjust="spacingAndGlyphs">P&lt;BRAAMAZON&lt;&lt;VISTO&lt;MANAUS&lt;BRASILIA&lt;ONLINE&lt;&lt;&lt;</text><text x="0" y="38" textLength="600" lengthAdjust="spacingAndGlyphs">VISTOS&lt;PASSAPORTE&lt;INTERCAMBIO&lt;&lt;10X&lt;SEM&lt;JUROS</text></svg>
@@ -269,18 +275,15 @@
         <div class="conversa__janela">
           <!-- TROCAR: horário real de atendimento (a presença usa seg. a sex., 9h às 18h, hora de Manaus) -->
           <div class="conversa__topo">
-            <img src="images/logo-128.webp" alt="" width="44" height="44" />
+            <img src="images/logo.svg" alt="" width="44" height="44" />
             <p>
               <strong translate="no">Amazon Visto</strong>
               <span
                 class="conversa__presenca"
                 id="presenca"
-                data-online="online agora"
-                data-visto="visto por último {dia} às 18:00"
-                data-hoje="hoje"
-                data-ontem="ontem"
-                data-sexta="sexta"
-              >Atendimento de segunda a sexta, das 9h às 18h</span>
+                data-aberto="Em horário de atendimento"
+                data-fechado="Seg. a sex., das 9h às 18h"
+              >Seg. a sex., das 9h às 18h</span>
             </p>
           </div>
 
@@ -334,6 +337,43 @@
     </section>
 
     <!-- ==========================================================================
+         SOBRE: quem é a empresa e com quem o cliente fala. À esquerda, os textos
+         e as provas em balões dourados (só provas reais); à direita, a foto da
+         sala como uma foto que chega na conversa.
+         TROCAR: nomes e fotos da equipe (com "hidden" até lá) e quem deu os
+         dois prêmios.
+         ========================================================================== -->
+    <section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="sobre__textos">
+        <h2 id="titulo-sobre" class="entrada">Uma empresa de Manaus, com sala no Centro</h2>
+        <p class="entrada">
+          A Amazon Visto cuida de visto, passaporte e intercâmbio para quem quer
+          viajar, estudar ou trabalhar fora. Você pode sentar com a gente na Rua
+          Costa Azevedo ou resolver tudo online, de onde estiver.
+        </p>
+        <div class="entrada">
+          <h3>Com quem você fala</h3>
+          <p>
+            Com a nossa equipe, no mesmo WhatsApp, do primeiro contato ao
+            passaporte de volta. Em português ou español.
+          </p>
+          <!-- TROCAR: nome, função e foto de quem atende (tire o "hidden") -->
+          <ul class="sobre__equipe" hidden>
+            <li>TROCAR: nome e função</li>
+          </ul>
+        </div>
+        <ul class="fio" role="list">
+          <li class="fala entrada"><p>Fomos <strong>Empresa do Ano em 2025</strong> e <strong>Empresa Destaque em 2026</strong>.</p></li>
+          <li class="fala entrada"><p>Já ajudamos milhares de clientes, e mais de <strong>55 mil pessoas</strong> acompanham a gente no <a href="https://instagram.com/amazonvisto" target="_blank" rel="noopener">Instagram</a>.</p></li>
+        </ul>
+      </div>
+      <figure class="fala fala--foto entrada">
+        <img src="images/sobre-900.webp" srcset="images/sobre-480.webp 480w, images/sobre-900.webp 900w" sizes="(min-width: 1024px) 40vw, (min-width: 768px) 60vw, 90vw" alt="A sala da Amazon Visto: mesa de atendimento e janela para o Centro de Manaus e o Rio Negro" width="900" height="1100" loading="lazy" />
+        <figcaption>A nossa sala no Centro, com o Rio Negro na janela.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ==========================================================================
          SERVIÇOS: à esquerda o título e o painel de partidas do aeroporto
          (uma linha por destino: o código, o nome e a hora local de lá); à
          direita, a ficha do destino escolhido, uma página de visto com o
@@ -348,8 +388,8 @@
       <div class="servicos__topo">
         <h2 id="titulo-servicos" class="entrada">Para onde você vai?</h2>
         <p class="entrada">
-          Seis serviços e um jeito só de fazer: análise gratuita, documentos
-          sob medida e acompanhamento até o passaporte voltar.
+          Escolha o destino e veja o que está incluso, e também quando você
+          nem precisa de visto.
         </p>
       </div>
 
@@ -362,7 +402,7 @@
         <ul class="destinos" role="list">
           <li><a class="destino destino--principal" href="#visto-americano" data-servico="visto-americano" data-fuso="America/New_York"><span class="destino__codigo placas" aria-hidden="true"><span>J</span><span>F</span><span>K</span></span><span class="destino__nome">Estados Unidos</span><span class="destino__fato">Visto americano: primeiro e renovação</span><span class="destino__hora placas" aria-hidden="true"></span></a></li>
           <li><a class="destino" href="#visto-canadense" data-servico="visto-canadense" data-fuso="America/Toronto"><span class="destino__codigo placas" aria-hidden="true"><span>Y</span><span>Y</span><span>Z</span></span><span class="destino__nome">Canadá</span><span class="destino__fato">Visto canadense de visitante (TRV)</span><span class="destino__hora placas" aria-hidden="true"></span></a></li>
-          <li><a class="destino" href="#visto-chines" data-servico="visto-chines" data-fuso="Asia/Shanghai"><span class="destino__codigo placas" aria-hidden="true"><span>P</span><span>E</span><span>K</span></span><span class="destino__nome">China</span><span class="destino__fato">Visto chinês: turismo e negócios</span><span class="destino__hora placas" aria-hidden="true"></span></a></li>
+          <li><a class="destino" href="#visto-chines" data-servico="visto-chines" data-fuso="Asia/Shanghai"><span class="destino__codigo placas" aria-hidden="true"><span>P</span><span>E</span><span>K</span></span><span class="destino__nome">China</span><span class="destino__fato">Visto chinês: mais de 30 dias</span><span class="destino__hora placas" aria-hidden="true"></span></a></li>
           <li><a class="destino" href="#visto-peruano" data-servico="visto-peruano" data-fuso="America/Lima"><span class="destino__codigo placas" aria-hidden="true"><span>L</span><span>I</span><span>M</span></span><span class="destino__nome">Peru</span><span class="destino__fato">Visto peruano: em português ou español</span><span class="destino__hora placas" aria-hidden="true"></span></a></li>
           <li><a class="destino" href="#passaporte-brasileiro" data-servico="passaporte-brasileiro" data-fuso="America/Sao_Paulo"><span class="destino__codigo placas" aria-hidden="true"><span>B</span><span>R</span><span>A</span></span><span class="destino__nome">Passaporte</span><span class="destino__fato">Brasileiro: emissão e renovação</span><span class="destino__hora placas" aria-hidden="true"></span></a></li>
           <li><a class="destino" href="#intercambio" data-servico="intercambio"><span class="destino__codigo placas" aria-hidden="true" data-codigos="JFK|YYZ|PEK|LIM"><span>J</span><span>F</span><span>K</span></span><span class="destino__nome">Intercâmbio</span><span class="destino__fato">Estudo e trabalho fora do Brasil</span></a></li>
@@ -378,14 +418,14 @@
       <div class="fichas" id="fichas">
         <article class="ficha" id="visto-americano" aria-labelledby="titulo-visto-americano">
           <div class="ficha__visual">
-            <figure class="ficha__foto obturador" style="--foco: 0% 50%">
-              <img src="assets/passport-boarding-pass-800.webp" srcset="assets/passport-boarding-pass-480.webp 480w, assets/passport-boarding-pass-800.webp 800w, assets/passport-boarding-pass-1024.webp 1024w" sizes="(min-width: 1280px) 21vw, (min-width: 640px) 30vw, 66vw" alt="Passaporte e cartão de embarque sobre a mesa" width="1024" height="773" loading="lazy" />
+            <figure class="ficha__foto obturador" style="--foco: 50% 22%">
+              <img src="images/produto-1-800.webp" srcset="images/produto-1-480.webp 480w, images/produto-1-800.webp 800w" sizes="(min-width: 1280px) 21vw, (min-width: 640px) 30vw, 66vw" alt="A Estátua da Liberdade, em Nova York, ao anoitecer" width="800" height="800" loading="lazy" />
             </figure>
             <svg class="carimbo ficha__carimbo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><path id="anel-visto-americano" d="M 17,60 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0" /></defs><circle cx="60" cy="60" r="56" /><circle cx="60" cy="60" r="31" /><text><textPath href="#anel-visto-americano" textLength="266" lengthAdjust="spacing">ESTADOS UNIDOS · AMAZON VISTO · MANAUS ·</textPath></text><use href="#visto" x="41" y="49" width="38" height="24" /></svg>
           </div>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-americano">Visto americano</h3>
-            <p class="ficha__desc">Novo visto ou renovação, para turismo ou negócios, sem sair de casa.</p>
+            <p class="ficha__desc">Novo visto ou renovação, para turismo ou negócios, preparado com você do começo ao fim.</p>
             <dl class="ficha__dados">
               <div><dt>País</dt><dd>Estados Unidos</dd></div>
               <div><dt>Modalidade</dt><dd>Turismo e negócios (B1/B2)</dd></div>
@@ -436,6 +476,7 @@
             </dl>
           </div>
           <div class="ficha__resto">
+            <p class="ficha__aviso"><strong>Já tem visto americano válido, ou teve visto canadense nos últimos 10 anos?</strong> Indo de avião, a autorização eletrônica (eTA) pode bastar. A gente confere antes.</p>
             <h4>O que está incluso</h4>
             <ul class="vistos">
               <li>Consulta inicial gratuita para entender o seu objetivo</li>
@@ -461,7 +502,7 @@
           </div>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-chines">Visto chinês</h3>
-            <p class="ficha__desc">Turismo e negócios na China, com parcelamento em até 10x sem juros.</p>
+            <p class="ficha__desc">Para quem vai ficar mais de 30 dias na China, a turismo ou a negócios.</p>
             <dl class="ficha__dados">
               <div><dt>País</dt><dd>China</dd></div>
               <div><dt>Modalidade</dt><dd>Turismo (L) e negócios (M)</dd></div>
@@ -470,6 +511,7 @@
             </dl>
           </div>
           <div class="ficha__resto">
+            <p class="ficha__aviso"><strong>Vai ficar até 30 dias?</strong> Com passaporte brasileiro, você não precisa de visto para turismo, negócios ou visita à família. A regra vale até 31 de dezembro de 2028.</p>
             <h4>O que está incluso</h4>
             <ul class="vistos">
               <li>Consulta inicial gratuita para entender o seu objetivo</li>
@@ -495,7 +537,7 @@
           </div>
           <div class="ficha__cabeca">
             <h3 id="titulo-visto-peruano">Visto peruano</h3>
-            <p class="ficha__desc">Assessoria para o visto de entrada no Peru, com atendimento em português e español.</p>
+            <p class="ficha__desc">Para quem precisa de visto para entrar no Peru, com atendimento em português e español.</p>
             <dl class="ficha__dados">
               <div><dt>País</dt><dd>Peru</dd></div>
               <div><dt>Modalidade</dt><dd>Visto de entrada</dd></div>
@@ -504,6 +546,7 @@
             </dl>
           </div>
           <div class="ficha__resto">
+            <p class="ficha__aviso"><strong>Vai a passeio?</strong> Brasileiro entra no Peru sem visto, com passaporte ou RG em bom estado. O visto é para outros casos, e a gente diz qual é o seu.</p>
             <h4>O que está incluso</h4>
             <ul class="vistos">
               <li>Consulta inicial gratuita para entender o seu objetivo</li>
@@ -529,7 +572,7 @@
           </div>
           <div class="ficha__cabeca">
             <h3 id="titulo-passaporte-brasileiro">Passaporte brasileiro</h3>
-            <p class="ficha__desc">Emissão e renovação pelo WhatsApp: zero burocracia, rapidez e comodidade.</p>
+            <p class="ficha__desc">Emissão e renovação: a gente agenda na Polícia Federal e diz o que levar no dia.</p>
             <dl class="ficha__dados">
               <div><dt>País</dt><dd>Brasil</dd></div>
               <div><dt>Modalidade</dt><dd>Emissão e renovação</dd></div>
@@ -591,213 +634,39 @@
     </section>
 
     <!-- ==========================================================================
-         PROVAS: a própria Amazon Visto conta, em balões dourados (um deles é
-         uma foto, como as fotos que chegam no WhatsApp). Só provas reais.
+         COMO FUNCIONA: as quatro etapas, como uma conversa: em cada uma, o
+         balão de papel é a parte do cliente e o dourado é a nossa. A linha
+         pontilhada que liga as etapas é a rota da viagem.
+         TROCAR/REVISAR: confirmar com a empresa o que ela faz em cada etapa.
          ========================================================================== -->
-    <section class="provas" aria-labelledby="titulo-provas">
-      <h2 id="titulo-provas" class="entrada">Por que confiar</h2>
-      <ol class="fio" role="list">
-        <li class="fala entrada"><p>Fomos <strong>Empresa do Ano em 2025</strong> e <strong>Empresa Destaque em 2026</strong>.</p></li>
-        <li class="fala fala--foto entrada">
-          <img src="assets/teatro-amazonas-atualmente-01-960.webp" srcset="assets/teatro-amazonas-atualmente-01-480.webp 480w, assets/teatro-amazonas-atualmente-01-960.webp 960w" sizes="(min-width: 1024px) 464px, (min-width: 768px) 60vw, 72vw" alt="O Teatro Amazonas, no Centro de Manaus" width="1920" height="1280" loading="lazy" />
-          <p>Daqui do Centro de Manaus, atendemos o Brasil inteiro.</p>
+    <section class="como" id="como-funciona" aria-labelledby="titulo-como">
+      <div class="como__topo">
+        <h2 id="titulo-como" class="entrada">Como funciona</h2>
+        <p class="entrada">São quatro etapas. Em todas, você sabe qual é a sua parte e qual é a nossa.</p>
+      </div>
+      <ol class="etapas">
+        <li class="etapa entrada">
+          <h3><span class="etapa__marca" aria-hidden="true">1</span>Conte o seu caso</h3>
+          <p class="etapa__voce"><span>Você</span> diz para onde quer ir, quando e se já teve visto.</p>
+          <p class="etapa__gente"><span>A gente</span> analisa o caso de graça e diz qual visto serve, ou se você nem precisa de um.</p>
         </li>
-        <li class="fala entrada"><p>Já ajudamos milhares de clientes, e <strong><span data-contar>55,7 mil</span> pessoas</strong> acompanham a gente no Instagram.</p></li>
-        <li class="fala entrada"><p>Atendemos em Manaus, em Brasília e 100% online, em português ou español.</p></li>
-        <li class="fala entrada"><p>E você parcela em até <strong>10x sem juros</strong> no cartão.</p></li>
+        <li class="etapa entrada">
+          <h3><span class="etapa__marca" aria-hidden="true">2</span>Junte os documentos</h3>
+          <p class="etapa__voce"><span>Você</span> separa o que está na lista, no seu tempo.</p>
+          <p class="etapa__gente"><span>A gente</span> monta a lista do seu caso e preenche o formulário com você.</p>
+        </li>
+        <li class="etapa entrada">
+          <h3><span class="etapa__marca" aria-hidden="true">3</span>Vá à biometria e à entrevista</h3>
+          <p class="etapa__voce"><span>Você</span> comparece no dia, quando o consulado pede.</p>
+          <p class="etapa__gente"><span>A gente</span> cuida dos agendamentos e prepara você antes de ir.</p>
+        </li>
+        <li class="etapa entrada">
+          <h3><span class="etapa__marca" aria-hidden="true">4</span>Receba a resposta</h3>
+          <p class="etapa__voce"><span>Você</span> espera a decisão, que é sempre do consulado.</p>
+          <p class="etapa__gente"><span>A gente</span> acompanha o pedido e avisa cada novidade pelo WhatsApp.</p>
+        </li>
       </ol>
-    </section>
-
-    <!-- ==========================================================================
-         SOBRE: um campo azul-marinho inteiro: a frase à esquerda, a foto da
-         sala recortada no balão e cortada pela borda de baixo da seção; à
-         direita, quem somos e como trabalhamos.
-         ========================================================================== -->
-    <section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
-      <div class="sobre__painel">
-        <h2 id="titulo-sobre" class="entrada">Líder de mercado no Norte do Brasil</h2>
-        <figure class="sobre__foto entrada">
-          <img src="images/sobre-900.webp" srcset="images/sobre-480.webp 480w, images/sobre-900.webp 900w" sizes="(min-width: 1024px) 38vw, (min-width: 768px) 55vw, 62vw" alt="A sala da Amazon Visto no Centro de Manaus" width="900" height="1100" loading="lazy" />
-        </figure>
-        <div class="sobre__textos">
-          <div class="entrada">
-            <h3>Milhares de clientes</h3>
-            <p>
-              Já ajudamos milhares de clientes a estudar, trabalhar ou conhecer o
-              mundo, com total segurança dos seus dados.
-            </p>
-          </div>
-          <div class="entrada">
-            <h3>Tudo pela conversa</h3>
-            <p>
-              Do primeiro contato ao passaporte de volta, você fala com a gente
-              pelo WhatsApp. Entrevista e biometria, quando o consulado pede, são
-              feitas por você, no posto consular.
-            </p>
-          </div>
-          <a
-            class="botao botao--acao entrada"
-            href="https://wa.me/5592981265897?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20a%20consulta%20inicial%20gratuita."
-            target="_blank"
-            rel="noopener"
-          >Falar com a equipe</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         DÚVIDAS: uma conversa. Cada pergunta é um balão do cliente (papel, à
-         direita); tocar abre a resposta da Amazon Visto (dourado, à esquerda),
-         uma por vez. Sem JS, todas aparecem abertas.
-         TROCAR/REVISAR: confirmar as respostas.
-         ========================================================================== -->
-    <section class="duvidas" id="duvidas" aria-labelledby="titulo-duvidas">
-      <h2 id="titulo-duvidas" class="entrada">Dúvidas</h2>
-      <div class="perguntas" id="perguntas">
-        <article class="pergunta" id="duvida-garantia">
-          <h3>
-            <button type="button" class="pergunta__balao" aria-expanded="true" aria-controls="resposta-garantia">
-              <span>Vocês garantem a aprovação do visto?</span>
-              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
-            </button>
-          </h3>
-          <div class="pergunta__resposta" id="resposta-garantia">
-            <p>
-              Não, e desconfie de quem garante. A decisão é sempre do consulado
-              ou da embaixada de cada país. O nosso trabalho é montar a
-              documentação certa para o seu caso e acompanhar cada etapa do
-              processo, para você chegar preparado.
-            </p>
-          </div>
-        </article>
-        <article class="pergunta" id="duvida-consulta">
-          <h3>
-            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-consulta">
-              <span>A primeira consulta é paga?</span>
-              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
-            </button>
-          </h3>
-          <div class="pergunta__resposta" id="resposta-consulta">
-            <p>
-              Não. Você conta o seu objetivo (turismo, estudo ou trabalho) e
-              recebe uma análise inicial sem custo, pelo WhatsApp. Os honorários
-              podem ser parcelados em até 10x sem juros no cartão.
-            </p>
-          </div>
-        </article>
-        <article class="pergunta" id="duvida-renovacao">
-          <h3>
-            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-renovacao">
-              <span>Vocês fazem renovação de visto?</span>
-              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
-            </button>
-          </h3>
-          <div class="pergunta__resposta" id="resposta-renovacao">
-            <p>
-              Sim. No visto americano atendemos tanto o primeiro visto quanto a
-              renovação, para turismo ou negócios.
-            </p>
-          </div>
-        </article>
-        <article class="pergunta" id="duvida-taxa">
-          <h3>
-            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-taxa">
-              <span>A taxa consular está incluída no valor?</span>
-              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
-            </button>
-          </h3>
-          <!-- TROCAR/REVISAR: confirmar a política da empresa sobre a taxa consular. -->
-          <div class="pergunta__resposta" id="resposta-taxa">
-            <p>
-              A taxa consular é cobrada pelo governo de cada país e é separada
-              dos honorários da assessoria. Na consulta inicial explicamos o
-              valor da taxa para o seu visto e como ela é paga.
-            </p>
-          </div>
-        </article>
-        <article class="pergunta" id="duvida-prazo">
-          <h3>
-            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-prazo">
-              <span>Quanto tempo demora para o visto sair?</span>
-              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
-            </button>
-          </h3>
-          <div class="pergunta__resposta" id="resposta-prazo">
-            <p>
-              Depende do tipo de visto e da agenda de cada consulado, que muda
-              ao longo do ano. Na consulta inicial passamos a estimativa
-              atualizada para o seu caso.
-            </p>
-          </div>
-        </article>
-        <article class="pergunta" id="duvida-espanhol">
-          <h3>
-            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-espanhol">
-              <span>Vocês atendem em espanhol?</span>
-              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
-            </button>
-          </h3>
-          <div class="pergunta__resposta" id="resposta-espanhol">
-            <p>
-              Sí. Para clientes de língua espanhola, o atendimento é pelo
-              WhatsApp <a href="https://wa.me/51939125188" lang="es">+51 939 125 188</a>.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         VISITE A GENTE: o cartão de visita, em papel, e o mapa do Google com o
-         endereço, sobre Manaus vista do alto com a Ponte Rio Negro.
-         ========================================================================== -->
-    <section class="visita" id="visite" aria-labelledby="titulo-visita">
-      <img
-        class="visita__foto"
-        src="assets/ponte-rio-negro-manaus-brasil-1280.webp"
-        srcset="assets/ponte-rio-negro-manaus-brasil-640.webp 640w, assets/ponte-rio-negro-manaus-brasil-960.webp 960w, assets/ponte-rio-negro-manaus-brasil-1280.webp 1280w, assets/ponte-rio-negro-manaus-brasil-1600.webp 1600w, assets/ponte-rio-negro-manaus-brasil-1920.webp 1920w"
-        sizes="(max-width: 767px) 111vw, 100vw"
-        alt="Manaus vista do alto, com a Ponte Rio Negro ao fundo"
-        width="1920"
-        height="1275"
-        loading="lazy"
-      />
-      <div class="cartao-visita entrada">
-        <h2 id="titulo-visita">Visite a gente</h2>
-        <address>
-          Rua Costa Azevedo, 9, sala 901<br />
-          Centro, Manaus-AM
-        </address>
-        <p class="cartao-visita__extra">Também em Brasília-DF e 100% online.</p>
-        <dl class="cartao-visita__horas">
-          <div>
-            <dt>Segunda a sexta</dt>
-            <!-- TROCAR: horário real de atendimento -->
-            <dd>9h às 18h</dd>
-          </div>
-        </dl>
-        <ul class="cartao-visita__contatos">
-          <li><a href="https://wa.me/5592981265897">(92) 98126-5897</a> em português</li>
-          <li><a href="https://wa.me/51939125188" lang="es">+51 939 125 188</a> en español</li>
-          <li><a href="https://instagram.com/amazonvisto" target="_blank" rel="noopener">@amazonvisto</a> no Instagram</li>
-        </ul>
-        <a
-          class="cartao-visita__mapa"
-          href="https://www.google.com/maps?q=Rua%20Costa%20Azevedo,%209,%20Centro,%20Manaus%20-%20AM"
-          target="_blank"
-          rel="noopener"
-        >Abrir no mapa</a>
-      </div>
-      <!-- O mapa do Google com o endereço (incorporação sem chave). -->
-      <div class="visita__mapa entrada">
-        <iframe
-          src="https://www.google.com/maps?q=Rua%20Costa%20Azevedo,%209,%20Centro,%20Manaus%20-%20AM&amp;z=16&amp;output=embed"
-          title="Mapa: Rua Costa Azevedo, 9, Centro, Manaus-AM"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-      </div>
+      <a class="botao botao--acao entrada" href="https://wa.me/5592981265897?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20a%20consulta%20inicial%20gratuita." target="_blank" rel="noopener">Começar pela análise gratuita</a>
     </section>
 
     <!-- ==========================================================================
@@ -994,13 +863,266 @@
     </div>
 
     <!-- ==========================================================================
+         VISITE A GENTE: o cartão de visita, em papel, e o mapa do Google com o
+         endereço, sobre Manaus vista do alto com a Ponte Rio Negro.
+         ========================================================================== -->
+    <section class="visita" id="visite" aria-labelledby="titulo-visita">
+      <img
+        class="visita__foto"
+        src="assets/ponte-rio-negro-manaus-brasil-1280.webp"
+        srcset="assets/ponte-rio-negro-manaus-brasil-640.webp 640w, assets/ponte-rio-negro-manaus-brasil-960.webp 960w, assets/ponte-rio-negro-manaus-brasil-1280.webp 1280w, assets/ponte-rio-negro-manaus-brasil-1600.webp 1600w, assets/ponte-rio-negro-manaus-brasil-1920.webp 1920w"
+        sizes="(max-width: 767px) 111vw, 100vw"
+        alt="Manaus vista do alto, com a Ponte Rio Negro ao fundo"
+        width="1920"
+        height="1275"
+        loading="lazy"
+      />
+      <div class="cartao-visita entrada">
+        <h2 id="titulo-visita">Onde a gente atende</h2>
+        <address>
+          Rua Costa Azevedo, 9, sala 901<br />
+          Centro, Manaus-AM
+        </address>
+        <p class="cartao-visita__extra">Também em Brasília-DF e online para todo o Brasil. Em español, para toda a América Latina.</p>
+        <dl class="cartao-visita__horas">
+          <div>
+            <dt>Segunda a sexta</dt>
+            <!-- TROCAR: horário real de atendimento -->
+            <dd>9h às 18h</dd>
+          </div>
+        </dl>
+        <ul class="cartao-visita__contatos">
+          <li><a href="https://wa.me/5592981265897">(92) 98126-5897</a> em português</li>
+          <li><a href="https://wa.me/51939125188" lang="es">+51 939 125 188</a> en español</li>
+          <li><a href="https://instagram.com/amazonvisto" target="_blank" rel="noopener">@amazonvisto</a> no Instagram</li>
+        </ul>
+        <a
+          class="cartao-visita__mapa"
+          href="https://www.google.com/maps?q=Rua%20Costa%20Azevedo,%209,%20Centro,%20Manaus%20-%20AM"
+          target="_blank"
+          rel="noopener"
+        >Abrir no mapa</a>
+      </div>
+      <!-- O mapa do Google com o endereço (incorporação sem chave). -->
+      <div class="visita__mapa entrada">
+        <iframe
+          src="https://www.google.com/maps?q=Rua%20Costa%20Azevedo,%209,%20Centro,%20Manaus%20-%20AM&amp;z=16&amp;output=embed"
+          title="Mapa: Rua Costa Azevedo, 9, Centro, Manaus-AM"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         O DIFERENCIAL: o consulado é longe, a gente é daqui. Uma carta de voo
+         em papel: o Amazonas em azul-marinho e as rotas de Manaus até as cinco
+         cidades que fazem entrevista de visto americano (a de Brasília, onde
+         também atendemos, em vermelho). O mapa é images/mapa-brasil.svg
+         (Natural Earth, domínio público); as rotas e os nomes ficam aqui, na
+         mesma medida (800 x 800).
+         Fonte das cidades: Embaixada dos EUA no Brasil (br.usembassy.gov).
+         ========================================================================== -->
+    <section class="daqui" id="daqui" aria-labelledby="titulo-daqui">
+      <div class="daqui__textos">
+        <h2 id="titulo-daqui" class="entrada">O consulado é longe.<br />A gente é daqui.</h2>
+        <p class="daqui__apoio entrada">
+          Manaus não faz entrevista de visto americano. Para quem mora aqui, é
+          passagem, hotel e dia de trabalho, e um erro no formulário pode
+          custar outra viagem. Por isso o preparo acontece antes, aqui perto.
+        </p>
+        <div class="daqui__listas entrada">
+          <div>
+            <h3>Sem sair de Manaus</h3>
+            <ul class="vistos">
+              <li>Formulário DS-&#8288;160 preenchido com você</li>
+              <li>Documentos conferidos</li>
+              <li>Taxa explicada e datas agendadas</li>
+              <li>Preparo para a entrevista</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Só o que exige viagem</h3>
+            <ul class="vistos">
+              <li>Fotos e digitais no CASV</li>
+              <li>Entrevista com o cônsul</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <figure class="daqui__mapa entrada">
+        <img src="images/mapa-brasil.svg" alt="" width="800" height="800" loading="lazy" />
+        <svg class="rotas" viewBox="0 0 800 800" role="img" aria-labelledby="rotas-titulo" focusable="false">
+          <title id="rotas-titulo">Mapa do Brasil com as rotas de Manaus para Brasília, São Paulo, Rio de Janeiro, Recife e Porto Alegre</title>
+          <path class="rota" d="M297.3 177.5Q345 420 540.8 564.7" pathLength="1" />
+          <path class="rota" d="M297.3 177.5Q640 300 605.3 550.6" pathLength="1" />
+          <path class="rota" d="M297.3 177.5Q560 110 756.6 268.0" pathLength="1" />
+          <path class="rota" d="M297.3 177.5Q250 480 459.1 695.7" pathLength="1" />
+          <path class="rota rota--principal" d="M297.3 177.5Q470 225 519.2 412.7" pathLength="1" />
+          <circle class="rota__ponto rota__ponto--principal" cx="519.2" cy="412.7" r="9" />
+          <circle class="rota__ponto" cx="540.8" cy="564.7" r="7" />
+          <circle class="rota__ponto" cx="605.3" cy="550.6" r="7" />
+          <circle class="rota__ponto" cx="756.6" cy="268.0" r="7" />
+          <circle class="rota__ponto" cx="459.1" cy="695.7" r="7" />
+          <circle class="rota__origem" cx="297.3" cy="177.5" r="11" />
+          <text class="rota__manaus" x="318" y="148" text-anchor="end">Manaus</text>
+          <text class="rota__brasilia" x="535" y="423">Brasília</text>
+          <text x="526" y="594" text-anchor="end">São Paulo</text>
+          <text x="612" y="586">Rio de Janeiro</text>
+          <text x="774" y="306" text-anchor="end">Recife</text>
+          <text x="476" y="706">Porto Alegre</text>
+        </svg>
+        <figcaption>As cinco cidades com entrevista de visto americano no Brasil. Em Brasília, a gente também atende.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ==========================================================================
+         DÚVIDAS: uma conversa. Cada pergunta é um balão do cliente (papel, à
+         direita); tocar abre a resposta da Amazon Visto (dourado, à esquerda),
+         uma por vez. Sem JS, todas aparecem abertas.
+         TROCAR/REVISAR: confirmar as respostas.
+         ========================================================================== -->
+    <section class="duvidas" id="duvidas" aria-labelledby="titulo-duvidas">
+      <h2 id="titulo-duvidas" class="entrada">Dúvidas frequentes</h2>
+      <div class="perguntas" id="perguntas">
+        <article class="pergunta" id="duvida-garantia">
+          <h3>
+            <button type="button" class="pergunta__balao" aria-expanded="true" aria-controls="resposta-garantia">
+              <span>Vocês garantem a aprovação do visto?</span>
+              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
+            </button>
+          </h3>
+          <div class="pergunta__resposta" id="resposta-garantia">
+            <p>
+              Não, e desconfie de quem garante. A decisão é sempre do consulado
+              ou da embaixada de cada país. O nosso trabalho é montar a
+              documentação certa para o seu caso e acompanhar cada etapa do
+              processo, para você chegar preparado.
+            </p>
+          </div>
+        </article>
+        <article class="pergunta" id="duvida-consulado">
+          <h3>
+            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-consulado">
+              <span>Vocês são o consulado?</span>
+              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
+            </button>
+          </h3>
+          <div class="pergunta__resposta" id="resposta-consulado">
+            <p>
+              Não. Somos uma empresa privada de assessoria, sem ligação com governos,
+              consulados ou embaixadas. Você também pode fazer o pedido sozinho,
+              pelos sites oficiais. A gente cuida disso com você para evitar erro
+              e retrabalho.
+            </p>
+          </div>
+        </article>
+        <article class="pergunta" id="duvida-consulta">
+          <h3>
+            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-consulta">
+              <span>A primeira consulta é paga?</span>
+              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
+            </button>
+          </h3>
+          <div class="pergunta__resposta" id="resposta-consulta">
+            <p>
+              Não. Você conta o seu objetivo (turismo, estudo ou trabalho) e
+              recebe uma análise inicial sem custo, pelo WhatsApp. Os honorários
+              podem ser parcelados em até 10x sem juros no cartão.
+            </p>
+          </div>
+        </article>
+        <article class="pergunta" id="duvida-renovacao">
+          <h3>
+            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-renovacao">
+              <span>Vocês fazem renovação de visto?</span>
+              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
+            </button>
+          </h3>
+          <div class="pergunta__resposta" id="resposta-renovacao">
+            <p>
+              Sim. No visto americano atendemos tanto o primeiro visto quanto a
+              renovação, para turismo ou negócios.
+            </p>
+          </div>
+        </article>
+        <article class="pergunta" id="duvida-onde">
+          <h3>
+            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-onde">
+              <span>Preciso viajar para fazer a entrevista?</span>
+              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
+            </button>
+          </h3>
+          <div class="pergunta__resposta" id="resposta-onde">
+            <p>
+              Para o visto americano, quase sempre sim: as entrevistas são em
+              Brasília, São Paulo, Rio de Janeiro, Recife e Porto Alegre. Alguns
+              casos de renovação podem dispensar a entrevista, e a gente confere
+              se é o seu.
+            </p>
+          </div>
+        </article>
+        <article class="pergunta" id="duvida-taxa">
+          <h3>
+            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-taxa">
+              <span>A taxa consular está incluída no valor?</span>
+              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
+            </button>
+          </h3>
+          <!-- TROCAR/REVISAR: confirmar a política da empresa sobre a taxa consular. -->
+          <div class="pergunta__resposta" id="resposta-taxa">
+            <p>
+              A taxa consular é cobrada pelo governo de cada país e é separada
+              dos honorários da assessoria. Na consulta inicial explicamos o
+              valor da taxa para o seu visto e como ela é paga.
+            </p>
+          </div>
+        </article>
+        <article class="pergunta" id="duvida-prazo">
+          <h3>
+            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-prazo">
+              <span>Quanto tempo demora para o visto sair?</span>
+              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
+            </button>
+          </h3>
+          <div class="pergunta__resposta" id="resposta-prazo">
+            <p>
+              Depende do tipo de visto e da agenda de cada consulado, que muda
+              ao longo do ano. Na consulta inicial passamos a estimativa
+              atualizada para o seu caso.
+            </p>
+          </div>
+        </article>
+        <article class="pergunta" id="duvida-espanhol">
+          <h3>
+            <button type="button" class="pergunta__balao" aria-expanded="false" aria-controls="resposta-espanhol">
+              <span>Vocês atendem em espanhol?</span>
+              <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
+            </button>
+          </h3>
+          <div class="pergunta__resposta" id="resposta-espanhol">
+            <p>
+              Sí. Para clientes de língua espanhola, o atendimento é pelo
+              WhatsApp <a href="https://wa.me/51939125188" lang="es">+51 939 125 188</a>.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
          CONTATO: o cartão de embarque que se preenche, no centro. O passageiro
          é você; o destino muda com o serviço escolhido, como no painel do
          aeroporto (passaporte e intercâmbio giram pelos destinos); enviar
          abre o WhatsApp com a mensagem montada (main.js, "ativarEmbarque").
          Sem JS, o formulário abre a conversa.
          ========================================================================== -->
-    <section class="embarque-secao" id="contato" aria-labelledby="titulo-embarque">
+    <section class="embarque-secao" id="contato" aria-labelledby="titulo-contato">
+      <div class="embarque-secao__topo">
+        <h2 id="titulo-contato" class="entrada">Fale com a gente</h2>
+        <p class="entrada">Preencha o cartão e a mensagem sai pronta no WhatsApp. A primeira análise é gratuita.</p>
+      </div>
       <form
         class="embarque entrada"
         id="embarque"
@@ -1008,10 +1130,12 @@
         method="get"
         target="_blank"
         data-whatsapp="5592981265897"
+        data-email=""
+        data-assunto="Contato pelo site"
         data-modelo="Olá! Meu nome é {nome}, sou de {cidade} e quero ajuda com: {servico} ({situacao})."
       >
         <div class="embarque__corpo">
-          <h2 id="titulo-embarque">Cartão de embarque</h2>
+          <p class="embarque__titulo">Cartão de embarque</p>
           <div class="embarque__rota" aria-hidden="true">
             <p class="embarque__ponto">
               <span class="embarque__codigo">MAO</span>
@@ -1063,10 +1187,16 @@
             <div><dt>Análise</dt><dd>Gratuita</dd></div>
           </dl>
 
+          <!-- A mensagem que vai sair, à vista antes de enviar (main.js). -->
+          <p class="embarque__previa" id="previa" hidden><span>Sua mensagem</span> <output id="previaTexto" aria-live="off"></output></p>
+
           <button class="botao botao--acao embarque__acao" type="submit">
             Enviar pelo WhatsApp
             <svg aria-hidden="true" focusable="false"><use href="#visto" /></svg>
           </button>
+          <!-- TROCAR: ponha o e-mail da empresa em data-email, no <form>, e este
+               botão aparece sozinho. -->
+          <button class="embarque__email" id="enviarEmail" type="button" hidden>Prefiro enviar por e-mail</button>
         </div>
 
         <div class="embarque__canhoto" aria-hidden="true">
@@ -1076,6 +1206,11 @@
           <svg class="mrz embarque__mrz" viewBox="0 0 600 22" preserveAspectRatio="none" focusable="false"><text x="0" y="16" textLength="600" lengthAdjust="spacingAndGlyphs">AMAZONVISTO&lt;&lt;MAO&lt;&lt;PORTAO&lt;WHATSAPP&lt;&lt;AGORA&lt;&lt;&lt;&lt;</text></svg>
         </div>
       </form>
+      <ul class="canais entrada" role="list">
+        <li><span>WhatsApp</span> <a href="https://wa.me/5592981265897" target="_blank" rel="noopener">(92) 98126-5897</a></li>
+        <li><span>En español</span> <a href="https://wa.me/51939125188" target="_blank" rel="noopener" lang="es">+51 939 125 188</a></li>
+        <li><span>Endereço</span> <a href="https://www.google.com/maps?q=Rua%20Costa%20Azevedo,%209,%20Centro,%20Manaus%20-%20AM" target="_blank" rel="noopener">Rua Costa Azevedo, 9, sala 901</a></li>
+      </ul>
     </section>
   </main>
 
@@ -1100,9 +1235,9 @@
       <div class="verso__recado">
         <h2 class="verso__titulo">Boa viagem.</h2>
         <p>
-          Assessoria completa em vistos, passaporte e intercâmbio. Líder de
-          mercado no Norte do Brasil, Empresa do Ano 2025 e Empresa Destaque
-          2026, com atendimento 100% online para todo o país.
+          Assessoria de vistos, passaporte e intercâmbio. Empresa do Ano 2025 e
+          Empresa Destaque 2026, com sala no Centro de Manaus e atendimento
+          online para todo o país.
         </p>
         <div class="verso__links">
           <nav aria-label="Serviços">
@@ -1120,8 +1255,10 @@
             <h3>A empresa</h3>
             <ul>
               <li><a href="#sobre">Quem somos</a></li>
+              <li><a href="#como-funciona">Como funciona</a></li>
               <li><a href="#duvidas">Dúvidas</a></li>
-              <li><a href="#visite">Visite a gente</a></li>
+              <li><a href="#visite">Onde a gente atende</a></li>
+              <li><a href="privacidade.html">Privacidade</a></li>
               <li><a href="es.html" hreflang="es" lang="es">Versión en español</a></li>
             </ul>
           </nav>
@@ -1142,6 +1279,11 @@
       </div>
 
       <div class="verso__pe">
+        <p class="verso__aviso">
+          A Amazon Visto é uma empresa privada de assessoria, sem ligação com
+          governos, consulados ou embaixadas. A decisão do visto é sempre do
+          consulado, e as taxas do governo são pagas à parte.
+        </p>
         <p>
           &copy; <span id="anoAtual">2026</span> <span translate="no">Amazon Visto</span>. Todos os direitos reservados.
           Desenvolvido por <a href="https://wa.me/5592992162419" target="_blank" rel="noopener">Daniel Cardoso</a>.
@@ -1149,7 +1291,6 @@
         <p>
           Fotos e vídeo: <a href="https://commons.wikimedia.org/w/index.php?curid=43878206">Teatro Amazonas</a>, por Karine Hermes, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;
           <a href="https://commons.wikimedia.org/wiki/File:Ponte_Rio_Negro_Manaus_Brasil.jpg">Ponte Rio Negro</a>, por Ana Claudia Jatahy (MTUR), CC0;
-          <a href="https://www.rawpixel.com/image/6020363/photo-image-public-domain-blue-business">passaporte e cartão de embarque</a>, CC0, via rawpixel;
           <a href="https://commons.wikimedia.org/wiki/File:Clouds_from_Airplane_Window_1_2016-08-29.webm">nuvens pela janela do avião</a>, por F Astily, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons.
           Fonte Chillax, da Indian Type Foundry, via Fontshare.
         </p>
@@ -1172,6 +1313,6 @@
     </svg>
   </a>
 
-  <script src="js/main.js?v=14223632bb"></script>
+  <script src="js/main.js?v=d6afdff034"></script>
 </body>
 </html>
