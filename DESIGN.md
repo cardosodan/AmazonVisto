@@ -82,7 +82,10 @@ em maiúsculas e sem letra decorativa.
 
 - **Barra**: branca, fixa, com os links e o botão "Falar no WhatsApp". Abaixo de
   1240px vira menu.
-- **Capa**: a foto do avião com o texto sobre azul; embaixo, a faixa `.fatos`.
+- **Capa**: o avião à esquerda (foto espelhada no CSS) e o texto à direita,
+  sobre azul; embaixo, a faixa `.fatos`. Escolha do usuário (dezembro de 2026):
+  a primeira tela não volta a ter texto à esquerda e imagem à direita, e o
+  resto da página não muda junto.
 - **Serviços**: lista (`.servico`) e ficha (`.ficha`). No celular a lista é uma
   grade de 3 por 2 que fica grudada no topo durante a seção.
 - **Como funciona**: quatro linhas, com uma frase em cada.

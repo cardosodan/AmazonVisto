@@ -440,8 +440,8 @@ figcaption {
 }
 
 /* ==========================================================================
-   6. CAPA: a foto de ponta a ponta com o texto à esquerda, sobre o azul que
-   some na direção do avião; embaixo, a faixa dos três fatos. No celular a
+   6. CAPA: a foto de ponta a ponta com o avião à esquerda (a foto é
+   espelhada) e o texto à direita, sobre o azul que some na direção do avião; embaixo, a faixa dos três fatos. No celular a
    foto fica em cima e o texto embaixo, sobre o azul.
    ========================================================================== */
 .capa {
@@ -454,9 +454,9 @@ figcaption {
 
 .capa__foto img {
   width: 100%;
-  height: clamp(220px, 36svh, 420px);
+  height: clamp(240px, 42svh, 440px);
   object-fit: cover;
-  object-position: 60% 42%;
+  object-position: 62% 42%;
 }
 
 .capa__texto {
@@ -548,38 +548,52 @@ figcaption {
 
   .capa__foto {
     position: absolute;
-    inset: var(--altura-barra) 0 0 30%;
+    inset: var(--altura-barra) 26% 0 0;
   }
 
   .capa__foto img {
     height: 100%;
-    object-position: 58% 45%;
+    object-position: 66% 45%;
+    transform: scaleX(-1);
   }
 
-  /* O azul atrás do texto, que some antes do avião. */
+  /* O azul atrás do texto, que some antes do avião. É forte embaixo do texto
+     para esconder o número pintado no carrinho, que fica ao contrário na foto
+     espelhada. */
   .capa__foto::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgb(7 11 46) 0%, rgb(7 11 46 / 0.92) 8%, rgb(7 11 46 / 0.62) 24%, rgb(7 11 46 / 0.24) 42%, rgb(7 11 46 / 0) 62%);
+    inset: 0 -2px 0 0;
+    background: linear-gradient(270deg, rgb(7 11 46) 14%, rgb(7 11 46 / 0.97) 24%, rgb(7 11 46 / 0.72) 32%, rgb(7 11 46 / 0.24) 46%, rgb(7 11 46 / 0) 60%);
   }
 
   .capa__texto {
     position: relative;
     align-self: center;
-    padding-block: 56px;
-  }
-
-  .capa h1 {
-    max-width: 11.5em;
+    justify-self: end;
+    width: min(620px, 48vw);
+    margin-right: var(--lado);
+    padding: 56px 0;
   }
 
   .capa__apoio {
-    max-width: 29em;
+    text-wrap: balance;
   }
 
   .fatos {
     position: relative;
+  }
+}
+
+/* Tablet deitado e notebook pequeno: o avião vai mais para a esquerda, para a
+   turbina não encostar no título. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .capa__foto {
+    right: 38%;
+  }
+
+  .capa__foto img {
+    object-position: 46% 45%;
   }
 }
 
