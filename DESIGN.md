@@ -70,12 +70,12 @@ em maiúsculas e sem letra decorativa.
 
 A página se organiza num **eixo central**, como a capa de um passaporte: o
 avião de frente no meio da tela, o título embaixo dele, os títulos das seções
-centralizados. Decisão do usuário (dezembro de 2026): nada de repetir "texto e
-botão à esquerda, imagem à direita" em toda seção, nem ficar igual a outros
-sites dele.
+centralizados. Decisão do usuário (dezembro de 2026): a **primeira tela** não
+usa "texto e botão à esquerda, imagem à direita", para não ficar igual a
+outros sites dele. No resto vale ser bem organizado, nunca confuso.
 
-- Cada seção tem uma composição própria (veja Components). Não repita a mesma
-  em duas seções seguidas.
+- Bordas alinhadas de uma parte para a outra, e o texto que se lê junto fica
+  junto.
 - `--lado` centraliza o conteúdo em 1280px e dá a margem da página.
 - Títulos e frases curtas no centro; listas, perguntas e formulário alinhados à
   esquerda, que é como se lê melhor.
@@ -91,7 +91,7 @@ sites dele.
 - **Barra**: branca, fixa, com os links e o botão "Falar no WhatsApp". Abaixo de
   1240px vira menu.
 - **Capa**: o avião de frente, no centro, e o texto embaixo; no pé, `.fatos`.
-- **Sobre**: a foto da sala no centro, com texto de um lado e provas do outro.
+- **Sobre**: texto e provas de um lado, a foto da sala do outro.
 - **Serviços**: faixa de seis opções (`.servico`), que fica grudada no topo, e a
   ficha (`.ficha`) com a foto à esquerda. No celular a faixa é 3 por 2.
 - **Como funciona**: linha horizontal com quatro etapas; no celular, em lista.

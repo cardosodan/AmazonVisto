@@ -599,7 +599,7 @@ figcaption {
 }
 
 /* ==========================================================================
-   7. SOBRE: a foto da sala no centro, o texto de um lado e as provas do outro.
+   7. SOBRE: o texto e as provas de um lado, a foto da sala do outro.
    ========================================================================== */
 .sobre {
   display: grid;
@@ -643,16 +643,18 @@ figcaption {
   }
 }
 
+/* No computador: o título em cima, o texto e as provas juntos de um lado e a
+   foto do outro. */
 @media (min-width: 1024px) {
   .sobre {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 56px 64px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 32px clamp(40px, 5.5vw, 80px);
   }
 
   .sobre h2 {
     grid-column: 1 / -1;
-    max-width: none;
+    margin-bottom: 24px;
   }
 
   .sobre__apoio {
@@ -663,9 +665,17 @@ figcaption {
     letter-spacing: -0.01em;
   }
 
-  .sobre .linhas > div {
-    grid-template-columns: none;
-    padding-block: 1.4rem;
+  .sobre .linhas {
+    grid-area: 3 / 1;
+    align-self: start;
+  }
+
+  .sobre__foto {
+    grid-area: 2 / 2 / span 2;
+  }
+
+  .sobre__foto img {
+    aspect-ratio: 1;
   }
 }
 
@@ -829,12 +839,14 @@ figcaption {
   }
 
   .ficha {
-    grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px clamp(40px, 5.5vw, 80px);
-    max-width: 1080px;
-    margin-inline: auto;
-    padding-top: 56px;
+    padding-top: 40px;
     scroll-margin-top: 66px;
+  }
+
+  .ficha__foto img {
+    aspect-ratio: 6 / 5;
   }
 
   .ficha__cabeca {
