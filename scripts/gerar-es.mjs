@@ -271,7 +271,6 @@ const TEXTOS = [
   ["Segunda a sexta, das 9h às 18h", "De lunes a viernes, de 9 a 18 h"],
   ["Reputação no Reclame Aqui", "Reputación en Reclame Aqui"],
   ["Todos os direitos reservados.", "Todos los derechos reservados."],
-  ["Desenvolvido por", "Desarrollado por"],
   ["Fotos e vídeo:", "Fotos y video:"],
   [">nuvens pela janela do avião</a>", ">nubes desde la ventana del avión</a>"],
 
