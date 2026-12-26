@@ -68,10 +68,18 @@ em maiúsculas e sem letra decorativa.
 
 ## Layout
 
+A página se organiza num **eixo central**, como a capa de um passaporte: o
+avião de frente no meio da tela, o título embaixo dele, os títulos das seções
+centralizados. Decisão do usuário (dezembro de 2026): nada de repetir "texto e
+botão à esquerda, imagem à direita" em toda seção, nem ficar igual a outros
+sites dele.
+
+- Cada seção tem uma composição própria (veja Components). Não repita a mesma
+  em duas seções seguidas.
 - `--lado` centraliza o conteúdo em 1280px e dá a margem da página.
-- Texto alinhado à esquerda. Seções separadas por espaço e cor de fundo.
+- Títulos e frases curtas no centro; listas, perguntas e formulário alinhados à
+  esquerda, que é como se lê melhor.
 - Informação em linhas de rótulo e valor (`.linhas`), não em cartões iguais.
-- No computador a margem de 80px deixa o botão flutuante ao lado do conteúdo.
 
 ## Shapes & Elevation
 
@@ -82,15 +90,16 @@ em maiúsculas e sem letra decorativa.
 
 - **Barra**: branca, fixa, com os links e o botão "Falar no WhatsApp". Abaixo de
   1240px vira menu.
-- **Capa**: a foto do avião com o texto sobre azul; embaixo, a faixa `.fatos`.
-- **Serviços**: lista (`.servico`) e ficha (`.ficha`). No celular a lista é uma
-  grade de 3 por 2 que fica grudada no topo durante a seção.
-- **Como funciona**: quatro linhas, com uma frase em cada.
-- **Céu**: o vídeo das nuvens, de ponta a ponta, com a frase da empresa.
-- **Onde atendemos**: dados do escritório, Manaus vista do alto, mapa do Google.
-- **O consulado é longe**: o mapa do Brasil com as cinco cidades de entrevista.
-- **Dúvidas**: sanfona com linhas; uma aberta por vez.
-- **Contato**: formulário branco que mostra a mensagem antes de enviar.
+- **Capa**: o avião de frente, no centro, e o texto embaixo; no pé, `.fatos`.
+- **Sobre**: a foto da sala no centro, com texto de um lado e provas do outro.
+- **Serviços**: faixa de seis opções (`.servico`), que fica grudada no topo, e a
+  ficha (`.ficha`) com a foto à esquerda. No celular a faixa é 3 por 2.
+- **Como funciona**: linha horizontal com quatro etapas; no celular, em lista.
+- **Céu**: o vídeo das nuvens, de ponta a ponta, com a frase no centro.
+- **Onde atendemos**: três dados lado a lado; embaixo, foto e mapa meio a meio.
+- **O consulado é longe**: o mapa do Brasil à esquerda e o texto à direita.
+- **Dúvidas**: sanfona numa coluna central; uma aberta por vez.
+- **Contato**: tudo numa coluna central; o formulário mostra a mensagem antes.
 - **Botão flutuante**: quadrado, some na capa, no céu, no contato e no rodapé.
 
 ## Movimento

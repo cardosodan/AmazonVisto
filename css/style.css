@@ -440,40 +440,72 @@ figcaption {
 }
 
 /* ==========================================================================
-   6. CAPA: a foto de ponta a ponta com o texto à esquerda, sobre o azul que
-   some na direção do avião; embaixo, a faixa dos três fatos. No celular a
-   foto fica em cima e o texto embaixo, sobre o azul.
+   6. CAPA: o avião de frente, no centro da tela, e o texto embaixo dele, no
+   mesmo eixo. O avião fica a 62% da largura da foto: por isso, no
+   computador, a foto é mais larga que a tela e sobra para a esquerda.
    ========================================================================== */
 .capa {
   position: relative;
   display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: calc(100svh - 24px);
   padding-top: var(--altura-barra);
   background: var(--noite);
   color: #fff;
+  text-align: center;
+}
+
+.capa__foto {
+  position: relative;
+  grid-area: 1 / 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .capa__foto img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: clamp(220px, 36svh, 420px);
+  height: 100%;
   object-fit: cover;
-  object-position: 60% 42%;
+  object-position: 68% 50%;
+}
+
+/* O azul que sobe da pista, atrás do texto. */
+.capa__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(7 11 46) 0%, rgb(7 11 46 / 0.94) 30%, rgb(7 11 46 / 0.74) 48%, rgb(7 11 46 / 0) 72%);
 }
 
 .capa__texto {
-  padding: 32px var(--lado) 40px;
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: end;
+  display: grid;
+  justify-items: center;
+  padding: 45svh var(--lado) 36px;
+}
+
+@media (max-width: 899px) and (max-height: 720px) {
+  .capa__texto {
+    padding-top: 34svh;
+  }
 }
 
 .capa h1 {
-  max-width: 15em;
+  max-width: 17em;
   color: #fff;
   font-size: var(--t-capa);
   line-height: 1.06;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .capa__apoio {
   max-width: 34em;
-  margin-top: 1.1rem;
+  margin-top: 1rem;
   color: #e4e6f0;
   font-size: var(--t-apoio);
   line-height: 1.45;
@@ -482,12 +514,14 @@ figcaption {
 .capa__acoes {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
   margin-top: 1.75rem;
 }
 
 .fatos {
   display: grid;
+  text-align: left;
   padding-inline: var(--lado);
   background: var(--tinta);
 }
@@ -523,10 +557,7 @@ figcaption {
     grid-template-columns: none;
     align-content: start;
     padding: 0 1.5rem;
-  }
-
-  .fatos div:first-child {
-    padding-left: 0;
+    text-align: center;
   }
 
   .fatos div + div {
@@ -542,59 +573,47 @@ figcaption {
 
 @media (min-width: 900px) {
   .capa {
-    grid-template-rows: 1fr auto;
-    min-height: min(100svh, 900px);
-  }
-
-  .capa__foto {
-    position: absolute;
-    inset: var(--altura-barra) 0 0 30%;
+    min-height: min(100svh, 1000px);
   }
 
   .capa__foto img {
-    height: 100%;
-    object-position: 58% 45%;
+    left: auto;
+    right: 0;
+    width: 132%;
+    max-width: none;
+    object-position: 50% 34%;
   }
 
-  /* O azul atrás do texto, que some antes do avião. */
   .capa__foto::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgb(7 11 46) 0%, rgb(7 11 46 / 0.92) 8%, rgb(7 11 46 / 0.62) 24%, rgb(7 11 46 / 0.24) 42%, rgb(7 11 46 / 0) 62%);
+    background: linear-gradient(to top, rgb(7 11 46) 0%, rgb(7 11 46 / 0.94) 24%, rgb(7 11 46 / 0.72) 44%, rgb(7 11 46 / 0) 64%);
   }
 
   .capa__texto {
-    position: relative;
-    align-self: center;
-    padding-block: 56px;
+    padding: 260px var(--lado) 48px;
   }
 
+  /* Em notebook de tela baixa o título encolhe, para não subir no avião. */
   .capa h1 {
-    max-width: 11.5em;
-  }
-
-  .capa__apoio {
-    max-width: 29em;
-  }
-
-  .fatos {
-    position: relative;
+    font-size: min(var(--t-capa), 6.6svh);
   }
 }
 
 /* ==========================================================================
-   7. SOBRE
+   7. SOBRE: a foto da sala no centro, o texto de um lado e as provas do outro.
    ========================================================================== */
 .sobre {
   display: grid;
-  gap: 40px;
+  gap: 24px;
   padding: var(--entre) var(--lado);
+}
+
+.sobre h2 {
+  text-align: center;
+  text-wrap: balance;
 }
 
 .sobre__apoio {
   max-width: 36em;
-  margin: 1.25rem 0 2rem;
   font-size: var(--t-apoio);
   line-height: 1.5;
 }
@@ -608,6 +627,14 @@ figcaption {
 .sobre__foto figcaption {
   margin-top: 0.75rem;
   font-size: var(--t-pequeno);
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  .sobre__apoio {
+    justify-self: center;
+    text-align: center;
+  }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -618,28 +645,45 @@ figcaption {
 
 @media (min-width: 1024px) {
   .sobre {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 80px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 56px 64px;
     align-items: center;
   }
 
   .sobre h2 {
-    max-width: 14em;
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .sobre__apoio {
+    color: var(--tinta);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .sobre .linhas > div {
+    grid-template-columns: none;
+    padding-block: 1.4rem;
   }
 }
 
 /* ==========================================================================
-   8. SERVIÇOS: a lista e a ficha. No celular a lista é uma grade de seis
-   botões grudada embaixo da barra; no desktop, uma coluna grudada à
-   esquerda (pedido do cliente: trocar de serviço sem voltar para cima).
+   8. SERVIÇOS: a lista e a ficha. A lista é uma faixa de seis
+   opções grudada embaixo da barra (3 por 2 no celular, uma linha só no
+   computador); a ficha tem a foto de um lado e o texto do outro.
    ========================================================================== */
 .servicos {
   padding: var(--entre) var(--lado);
   background: var(--papel);
 }
 
+.servicos__topo {
+  text-align: center;
+}
+
 .servicos__topo p {
-  max-width: 36em;
   margin-top: 1rem;
   font-size: var(--t-apoio);
   line-height: 1.5;
@@ -670,10 +714,6 @@ figcaption {
   line-height: 1.15;
   text-align: center;
   transition: background-color 160ms ease, color 160ms ease;
-}
-
-.servico__fato {
-  display: none;
 }
 
 .servico[aria-current="true"] {
@@ -754,13 +794,13 @@ figcaption {
 
 @media (min-width: 640px) {
   .ficha {
-    grid-template-columns: minmax(0, 1fr) 38%;
+    grid-template-columns: 42% minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     padding-top: 36px;
   }
 
   .ficha__foto {
-    grid-area: 1 / 2 / span 2;
+    grid-area: 1 / 1 / span 2;
   }
 
   .ficha__foto img {
@@ -768,64 +808,37 @@ figcaption {
   }
 
   .ficha__cabeca {
-    grid-area: 1 / 1;
+    grid-area: 1 / 2;
   }
 
   .ficha__resto {
-    grid-area: 2 / 1;
+    grid-area: 2 / 2;
   }
-
 }
 
 @media (min-width: 1024px) {
-  .servicos {
-    display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
-    gap: 48px 64px;
-    align-items: start;
-  }
-
-  .servicos__topo {
-    grid-column: 1 / -1;
-  }
-
   .servicos__lista {
-    top: calc(var(--altura-barra) + 24px);
-    grid-template-columns: none;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--fio);
-    background: none;
+    --linha-lista: 64px;
+    grid-template-columns: repeat(6, 1fr);
+    margin: 40px 0 0;
+    padding-inline: 1px;
   }
 
   .servico {
-    display: grid;
-    place-items: normal;
-    height: auto;
-    padding: 0.8rem 1rem 0.85rem;
-    border-bottom: 1px solid var(--fio);
-    background: none;
     font-size: var(--t-texto);
-    line-height: 1.35;
-    text-align: left;
-  }
-
-  .servico__fato {
-    display: block;
-    color: var(--tinta-suave);
-    font-size: var(--t-pequeno);
-    font-weight: 400;
-  }
-
-  .servico[aria-current="true"] .servico__fato {
-    color: var(--claro-suave);
   }
 
   .ficha {
-    grid-template-columns: minmax(0, 1fr) 300px;
-    scroll-margin-top: 24px;
-    padding-top: 0;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
+    gap: 24px clamp(40px, 5.5vw, 80px);
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-top: 56px;
+    scroll-margin-top: 66px;
+  }
+
+  .ficha__cabeca {
+    padding-top: 8px;
   }
 }
 
@@ -836,7 +849,7 @@ figcaption {
 }
 
 /* ==========================================================================
-   9. COMO FUNCIONA: a tabela das quatro etapas, sobre o azul-marinho.
+   9. COMO FUNCIONA: as quatro etapas, sobre o azul-marinho.
    ========================================================================== */
 .como {
   padding: var(--entre) var(--lado);
@@ -848,10 +861,8 @@ figcaption {
   color: #fff;
 }
 
-.como__topo p {
-  max-width: 36em;
-  margin-top: 1rem;
-  font-size: var(--t-apoio);
+.como__topo {
+  text-align: center;
 }
 
 .etapas {
@@ -883,15 +894,45 @@ figcaption {
   grid-column: 2;
 }
 
-@media (min-width: 900px) {
+.como > .botao {
+  display: flex;
+  justify-self: center;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* No computador as etapas andam da esquerda para a direita, numa linha só. */
+@media (min-width: 1024px) {
+  .etapas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px;
+    margin-block: 64px 56px;
+  }
+
   .etapa {
-    grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: 1rem 2rem;
-    padding-block: 1.5rem;
+    position: relative;
+    grid-template-columns: none;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.75rem 0 0;
+    border-bottom: 0;
+  }
+
+  /* O marco de cada etapa, sobre o fio. */
+  .etapa::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 40px;
+    height: 5px;
+    background: var(--ouro);
   }
 
   .etapa p {
     grid-column: auto;
+    max-width: 17em;
   }
 }
 
@@ -906,11 +947,12 @@ figcaption {
 }
 
 .visita__dados {
-  padding: 48px var(--lado) 40px;
+  padding: var(--entre) var(--lado) 48px;
 }
 
 .visita h2 {
   margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .visita__mapa {
@@ -925,25 +967,39 @@ figcaption {
   border: 0;
 }
 
+/* No computador: os três dados lado a lado e, embaixo, a foto e o mapa de
+   ponta a ponta, meio a meio. */
 @media (min-width: 1024px) {
   .visita {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
 
-  .visita__foto {
-    height: 100%;
-    min-height: 480px;
-  }
-
   .visita__dados {
-    align-self: center;
-    padding: 80px 64px 80px var(--lado);
+    grid-column: 1 / -1;
+    padding-bottom: 72px;
   }
 
+  .visita h2 {
+    margin-bottom: 2.5rem;
+  }
+
+  .visita .linhas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .visita .linhas > div {
+    grid-template-columns: none;
+    align-content: start;
+    justify-items: center;
+    padding-block: 1.5rem;
+    text-align: center;
+  }
+
+  .visita__foto,
   .visita__mapa {
-    grid-column: 1 / -1;
-    height: 420px;
+    height: 480px;
   }
 }
 
@@ -1031,14 +1087,31 @@ figcaption {
 
 .daqui__mapa figcaption {
   margin-top: 1rem;
+  text-align: center;
   font-size: var(--t-pequeno);
+}
+
+@media (max-width: 1023px) {
+  .daqui__textos {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .daqui__apoio {
+    margin-bottom: 0;
+  }
 }
 
 @media (min-width: 1024px) {
   .daqui {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 64px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 80px;
     align-items: center;
+  }
+
+  .daqui__mapa {
+    order: -1;
   }
 
   .rotas text {
@@ -1052,7 +1125,9 @@ figcaption {
 .ceu {
   position: relative;
   display: grid;
-  align-items: end;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
   height: clamp(440px, 74svh, 720px);
   background: var(--noite);
   color: #fff;
@@ -1074,19 +1149,17 @@ figcaption {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(7 11 46 / 0.88), rgb(7 11 46 / 0.55) 38%, rgb(7 11 46 / 0) 75%);
+  background: rgb(7 11 46 / 0.5);
 }
 
 .ceu__texto {
   position: relative;
-  padding: 0 var(--lado) clamp(32px, 5vw, 64px);
-  font-size: var(--t-apoio);
+  padding: 0 var(--lado);
 }
 
 .ceu__frase {
   max-width: 18ch;
-  margin-bottom: 0.75rem;
-  font-size: var(--t-titulo);
+  font-size: var(--t-capa);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.024em;
@@ -1098,8 +1171,12 @@ figcaption {
    ========================================================================== */
 .duvidas {
   display: grid;
-  gap: 32px 64px;
+  gap: 40px;
   padding: var(--entre) var(--lado);
+}
+
+.duvidas__topo {
+  text-align: center;
 }
 
 .duvidas__topo p {
@@ -1158,9 +1235,10 @@ figcaption {
   }
 }
 
-@media (min-width: 1024px) {
-  .duvidas {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+@media (min-width: 900px) {
+  .perguntas {
+    width: 820px;
+    justify-self: center;
   }
 }
 
@@ -1175,12 +1253,15 @@ figcaption {
   color: var(--claro-suave);
 }
 
+.contato__textos {
+  text-align: center;
+}
+
 .contato__textos h2 {
   color: #fff;
 }
 
 .contato__textos > p {
-  max-width: 32em;
   margin: 1rem 0 2rem;
   font-size: var(--t-apoio);
   line-height: 1.5;
@@ -1276,8 +1357,19 @@ figcaption {
 
 @media (min-width: 1024px) {
   .contato {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 80px;
+    grid-template-columns: minmax(0, 820px);
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .contato .linhas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contato .linhas > div {
+    grid-template-columns: none;
+    justify-items: center;
   }
 }
 
