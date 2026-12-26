@@ -61,8 +61,10 @@ quem mora na cidade viaja para isso, e o preparo é feito antes, por gente daqui
   EUA e do Canadá (`images/logo.svg`, redesenhado em vetor sem mudar o desenho).
 - Cores (decisão do usuário): azul-meia-noite, azul-marinho, vermelho, dourado
   e papel; as variações de tom e proporção ficam livres.
-- Voz: direta e acolhedora, em português do dia a dia, sem jargão de
-  consulado; nunca promete aprovação.
+- Voz: profissional e clara, em nome da empresa ("nós", "nossa equipe"), em
+  português simples, sem jargão de consulado; nunca promete aprovação.
+- Visual (decisão do usuário, dezembro de 2026): sóbrio, com cantos retos; nada
+  infantil nem cheio de formas redondas. Detalhes no `DESIGN.md`.
 - O visto americano é o carro-chefe e tem o lugar de honra.
 
 ## Evidence on Hand
@@ -73,8 +75,8 @@ quem mora na cidade viaja para isso, e o preparo é feito antes, por gente daqui
 - Fotos próprias: a sala no Centro de Manaus (`images/sobre.webp`), o banner do
   avião (`images/banner.webp`) e as fotos dos serviços
   (`images/produto-1.webp` a `produto-12.webp`).
-- Fotos de coleções abertas, com crédito no rodapé: `assets/` (Teatro
-  Amazonas, Ponte Rio Negro, vídeo das nuvens), fontes em `assets/credits.json`.
+- Fotos de coleções abertas, com crédito no rodapé: `assets/` (Ponte
+  Rio Negro, vídeo das nuvens; o Teatro Amazonas está de reserva), fontes em `assets/credits.json`.
 - Regras de entrada que mudam (conferir de tempos em tempos): China sem visto
   para brasileiros até 30 dias, até 31/12/2028; Peru sem visto a turismo; Canadá
   com eTA para quem já teve visto canadense ou tem visto americano válido.
@@ -83,7 +85,7 @@ quem mora na cidade viaja para isso, e o preparo é feito antes, por gente daqui
 
 ## Product Principles
 
-1. A conversa vem primeiro: toda seção leva ao WhatsApp, e a análise inicial
+1. O contato vem primeiro: o site inteiro leva ao WhatsApp, e a análise inicial
    gratuita é a porta de entrada.
 2. Honestidade acima da venda: ninguém garante aprovação, e o site diz isso.
 3. O visto americano primeiro; os outros serviços logo depois, completos.

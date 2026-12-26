@@ -22,8 +22,8 @@ ordem do que mais ajuda o visitante a confiar.
 8. **Domínio próprio** (por exemplo, um `.com.br`). A compra é da empresa; a
    ligação com o site eu faço.
 9. **Horário de atendimento.** Confirmar: segunda a sexta, das 9h às 18h.
-10. **O que a empresa faz em cada etapa.** Reler "Como funciona", "O caminho, com
-    a gente" e as Dúvidas, e dizer se está certo, inclusive a taxa consular.
+10. **O que a empresa faz em cada etapa.** Reler "Serviços", "Como funciona" e as
+    Dúvidas, e dizer se está certo, inclusive a taxa consular.
 11. **China e Peru.** Brasileiro não precisa de visto para a China até 30 dias
     (regra até 31/12/2028) nem para passear no Peru. O site agora avisa. A empresa
     quer manter esses dois serviços? Para quais casos?
@@ -44,7 +44,8 @@ ordem do que mais ajuda o visitante a confiar.
    corrigir os avisos.
 5. **Celular mais rápido:** baixar o tempo até a foto da capa aparecer em conexão
    lenta.
-6. **Limpar arquivos que o site não usa mais** (logo antigo em pixels, foto do
-   passaporte, fotos de reserva).
+6. **Limpar arquivos que o site não usa mais** (logo antigo em pixels, imagem
+   de compartilhar antiga, desenhos de segurança, Teatro Amazonas, fotos de
+   reserva).
 7. **Cadastro no Google Search Console** e envio do mapa do site, depois que o
    domínio próprio existir (a conta precisa ser da empresa).

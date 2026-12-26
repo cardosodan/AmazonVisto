@@ -42,21 +42,20 @@ site-institucional-estatico/
 ├── privacidade.html    → o que o site faz com os dados do visitante
 ├── MELHORIAS.md        → próximas melhorias: o que depende da empresa e o que não
 ├── PRODUCT.md          → o que é verdade sobre a empresa (público, provas, limites)
-├── DESIGN.md           → o sistema visual do site (cores, letra, o balão, regras)
+├── DESIGN.md           → o sistema visual do site (cores, letra, componentes, regras)
 ├── css/
 │   └── style.css        → TODO o visual: cores, fontes, layout, animações
 ├── js/
-│   └── main.js           → menu, entradas, conversa da capa, painel de partidas,
-│                            fichas, dúvidas, cartão de embarque
+│   └── main.js           → menu, entradas, serviços, dúvidas, formulário, vídeo
 ├── fonts/
-│   └── chillax-400/500/600.woff2 → a fonte do site, servida do próprio site
+│   └── archivo.woff2       → a fonte do site (licença ao lado)
 ├── images/
-│   ├── logo.svg            → logomarca em vetor (barra, conversa, rodapé)
+│   ├── logo.svg            → logomarca em vetor (barra, rodapé, 404)
 │   ├── mapa-brasil.svg     → mapa da seção "O consulado é longe" (gerado)
 │   ├── favicon.png          → ícone da aba do navegador
 │   ├── banner.webp          → o avião na pista (capa)
 │   ├── sobre.webp           → foto da sala (seção "Quem somos")
-│   ├── guilhoche-roseta.svg → a impressão de segurança dos documentos (gerada)
+│   ├── guilhoche-roseta.svg → sem uso no visual atual
 │   ├── produto-1.webp a produto-6.webp → fotos dos seis serviços
 │   ├── produto-7.webp a produto-12.webp → reservas para serviços novos
 │   └── compartilhar.jpg     → imagem que aparece ao compartilhar o link
@@ -64,7 +63,7 @@ site-institucional-estatico/
 ├── scripts/
 │   ├── gerar-es.mjs       → gera o es.html (traduções na lista TEXTOS)
 │   ├── gerar-mapa.mjs     → desenha o mapa do Brasil (images/mapa-brasil.svg)
-│   └── gerar-guilhoche.mjs → desenha os guilhoches (images/guilhoche-*.svg)
+│   └── gerar-guilhoche.mjs → sem uso no visual atual
 └── README.md            → este arquivo
 ```
 
@@ -122,11 +121,11 @@ Abra `css/style.css`, vá até o bloco `:root` bem no topo do arquivo:
 
 ```css
 :root {
-  --noite: #070b2e;    /* fundo: a noite da viagem */
-  --tinta: #0f1862;    /* azul-marinho: campo de seção, texto e carimbo no papel */
-  --papel: #f3f4f1;    /* papel: os documentos e a voz do cliente */
-  --ouro: #c9a45c;     /* dourado: a voz da Amazon Visto (os balões) */
-  --vermelho: #b3121f; /* vermelho: as ações e a listra do correio aéreo */
+  --noite: #070b2e;    /* azul mais escuro: contato e rodapé */
+  --tinta: #0f1862;    /* azul-marinho: títulos e campos de cor */
+  --papel: #f3f4f1;    /* fundo claro, alternado com o branco */
+  --ouro: #c9a45c;     /* dourado: só detalhe pequeno */
+  --vermelho: #b3121f; /* vermelho: só as ações */
   ...
 }
 ```
@@ -136,13 +135,13 @@ essas variáveis. As regras de uso de cada cor estão no `DESIGN.md`.
 
 ### 2.3. Fontes
 
-A fonte (Chillax, da Indian Type Foundry, via Fontshare, de uso livre) é
+A fonte (Archivo, da Omnibus-Type, licença OFL, em `fonts/archivo-LICENSE.txt`) é
 servida do próprio site, em `fonts/`. Para trocar:
 
 1. Coloque os arquivos `.woff2` da fonte nova em `fonts/` e ajuste os
    `@font-face` no começo do `css/style.css`.
-2. Troque o nome na variável `--fonte` do `:root` e os dois
-   `<link rel="preload">` do `<head>` do `index.html`.
+2. Troque o nome na variável `--fonte` do `:root` e o
+   `<link rel="preload">` do `<head>` das páginas.
 
 ### 2.4. Textos
 
@@ -151,10 +150,10 @@ precisa virar conteúdo real do cliente está marcado com um comentário
 `<!-- TROCAR: ... -->` explicando o que colocar ali. Principais pontos:
 
 - Nome da empresa (aparece várias vezes: cabeçalho, hero, rodapé, meta tags)
-- O título da capa (`h1`) e as falas da conversa (`.conversa__roteiro`)
+- O título da capa (`h1`) e a faixa de fatos (`.fatos`)
 - Textos da seção "Quem somos"
 - Nome, ficha e "O que está incluso" de cada serviço (seção "Serviços")
-- Endereço, WhatsApp e horário (rodapé e presença da conversa)
+- Endereço, WhatsApp e horário ("Onde atendemos", contato e rodapé)
 - Meta tags de SEO e Open Graph, no `<head>` (ver seção 2.7 abaixo)
 
 ### 2.5. Imagens
@@ -179,52 +178,29 @@ o `srcset` e o `sizes` nos dois lugares, que precisam ser iguais.
 
 | Arquivo (mestre) | Onde aparece | Tamanho recomendado |
 |---|---|---|
-| `logo.svg` | Barra, conversa da capa, 404 e privacidade | Vetor |
+| `logo.svg` | Barra, rodapé, 404 e privacidade | Vetor |
 | `favicon.png` | Aba do navegador | Quadrado, 96×96px (`apple-touch-icon.png`: 180×180px) |
-| `banner.webp` | Capa, ao lado da página do passaporte | 1920×1281px (paisagem) |
-| `sobre.webp` | Seção "Quem somos" (recortada no balão) | 900×1100px (retrato) |
-| `produto-1.webp` … `produto-6.webp` | Fichas dos serviços (páginas de visto) | 800×800px (quadrado) |
+| `banner.webp` | Capa | 1920×1281px (paisagem) |
+| `sobre.webp` | Seção "Quem somos" | 900×1100px (retrato) |
+| `produto-1.webp` … `produto-6.webp` | Fichas dos serviços | 800×800px (quadrado) |
 | `compartilhar.jpg` | Preview ao compartilhar o link (WhatsApp etc.) | 1200×630px |
 
-**A conversa da capa.** O balão dourado é uma conversa de verdade. Cada
-botão de resposta (`<button class="resposta" data-servico="...">`) tem, no
-bloco escondido `.conversa__roteiro`, um parágrafo com o mesmo nome em
-`data-resposta`: o texto dele é o que a Amazon Visto "responde", e o
-`data-mensagem` é a mensagem que fica pronta para o WhatsApp. A linha de
-presença diz se a empresa está em horário de atendimento, pela hora de
-Manaus e pelo horário escrito no `main.js` (função `ativarConversa`); ao
-mudar o horário, mude lá, nos `data-aberto`/`data-fechado`, no "Onde a
-gente atende" e no rodapé. Nunca diz que há alguém "online": o site não sabe.
+**Serviços.** Cada serviço tem duas peças ligadas pelo mesmo nome (ex.:
+`visto-americano`): a linha da lista (`<a class="servico"
+href="#visto-americano" data-servico="visto-americano">`) e a ficha
+(`<article class="ficha" id="visto-americano">`), com país, modalidade,
+atendimento, pagamento, "O que está incluso", o preço (com `hidden` até ter o
+valor) e o botão de WhatsApp. Para incluir um serviço, copie uma linha e a
+ficha dela e troque o nome, a foto (`produto-7.webp` em diante já existem como
+reserva) e os textos; crie também a opção no formulário de contato.
 
-**Serviços ("Para onde você vai?").** Os destinos são o painel de partidas
-do aeroporto. Cada serviço tem duas peças ligadas pelo mesmo nome (ex.:
-`visto-americano`): a linha do painel (`<a class="destino"
-href="#visto-americano" data-servico="visto-americano"
-data-fuso="America/New_York">`, com o código em plaquetas e a hora local do
-fuso em `data-fuso`) e a ficha, uma página de visto (`<article
-class="ficha" id="visto-americano">`), com país, modalidade, atendimento,
-pagamento, "O que está incluso", o preço (com `hidden` até ter o valor), o
-botão de WhatsApp, o carimbo e a zona de leitura (MRZ) no pé. Para incluir
-um serviço, copie uma linha e a ficha dela e troque o nome, o código, o
-fuso, a foto (`produto-7.webp` em diante já existem como reserva), o texto
-do carimbo e os textos; lembre de criar também o botão de resposta e a fala
-dele na conversa da capa, e a opção no cartão de embarque.
+**Horário.** Está em "Onde atendemos", no rodapé e nos dados para o Google
+(`application/ld+json`). Ao mudar, mude nos três.
 
-**Os documentos da viagem.** A capa (página do passaporte), as fichas
-(páginas de visto), o cartão de visita, o cartão de embarque e o
-cartão-postal do rodapé são "papel": granulado e guilhoche de segurança
-atrás do conteúdo. Os guilhoches são desenhados por
-`node scripts/gerar-guilhoche.mjs images`. O carimbo é um SVG com o texto
-na volta do anel (troque o texto dentro do `<textPath>`). No cartão de
-embarque, cada opção de serviço diz o destino em `data-destino`
-(`"JFK:Para Nova York"`); passaporte e intercâmbio não têm, então o código
-gira pelos destinos de `data-mundo`.
-
-As fotos e o vídeo de `assets/` (Teatro Amazonas, Ponte Rio Negro, nuvens
-pela janela do avião) vêm de
+As fotos e o vídeo de `assets/` (Ponte Rio Negro e nuvens pela janela do avião) vêm de
 coleções abertas, com fonte e licença em `assets/credits.json` e o crédito
-no rodapé. O carimbo de passaporte de Belize ficou de reserva; se voltar a
-usar, credite no rodapé.
+no rodapé. O Teatro Amazonas ficou de reserva; se voltar a usar,
+credite no rodapé.
 
 ### 2.6. Links de WhatsApp, redes sociais e mapa
 
@@ -237,7 +213,7 @@ usar, credite no rodapé.
   `href="https://facebook.com/"` pelos perfis reais. Se alguma rede não
   existir, apague a tag `<a>` inteira daquele ícone.
 - **Mapa (Google Maps)**: a forma mais simples é trocar só o endereço na URL
-  do `iframe` do "Visite a gente":
+  do `iframe` do "Onde atendemos":
   ```html
   <iframe src="https://www.google.com/maps?q=SEU+ENDEREÇO+AQUI&output=embed" ...>
   ```
@@ -463,7 +439,7 @@ Google Search Console.
 - [ ] Todos os `TROCAR` no `index.html` foram substituídos (busque por
       "TROCAR" com Ctrl+F pra garantir que não sobrou nenhum) — inclusive
       nas fichas (preço e itens de cada serviço, com `hidden` até lá), no
-      horário (cartão de visita, rodapé e presença da conversa) e no
+      horário ("Onde atendemos" e rodapé) e no
       CNPJ/Reclame Aqui do rodapé
 - [ ] `es.html` gerado de novo depois da última mudança no `index.html`
       (`node scripts/gerar-es.mjs`)
@@ -475,7 +451,7 @@ Google Search Console.
 - [ ] Redes sociais do rodapé apontam para os perfis certos (ou foram
       removidas, se não existirem)
 - [ ] Endereço, telefone, e-mail e horário reais na seção de Contato
-- [ ] Os links "Abrir no mapa" (cartão de visita) e do endereço no
+- [ ] Os links "Abrir no mapa" ("Onde atendemos") e do endereço no
       rodapé levam ao endereço certo
 - [ ] `<title>`, `meta description` e Open Graph preenchidos com o conteúdo
       real (teste como fica ao colar o link publicado numa conversa do
@@ -493,5 +469,5 @@ Google Search Console.
 
 Este template é seu para usar, customizar e vender quantas vezes quiser para
 clientes diferentes. Não há nenhuma dependência de terceiros com licença
-restritiva — só HTML/CSS/JS escritos do zero e a fonte do Google Fonts (uso
+restritiva — só HTML/CSS/JS escritos do zero e a fonte Archivo (licença OFL, uso
 gratuito, inclusive comercial).
